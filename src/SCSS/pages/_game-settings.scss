@@ -1,20 +1,50 @@
-@use "../abstract/variables.scss" as vars;
-@use "../abstract/mixins.scss" as mixin;
+@use '../base/styles';
+@use '../base/typography';
+@use '../components/buttons';
+@use '../components/cards';
+@use '../layout/layout';
+@use '../themes/good-vibes-theme';
+@use '../themes/food-theme';
+@use '../abstract/functions';
+@use '../abstract/variables.scss' as vars;
+@use '../abstract/mixins.scss' as mixin;
+
 body {
     background-color: white;
     color: map-get(vars.$colors, primary_dark);
     font-family: 'Almarai', sans-serif;
+    font-size: 1.25rem;
 }
 
 main {
-    @include mixin.flex-center;
-    flex-direction: row;
+    @include mixin.flex-center(row);
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.left-column-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+
+    ul {
+        @include mixin.flex-center;
+        align-items: flex-start;
+        width: 100%;
+    }
 }
 
 .settings {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+
     > header {
-        @include mixin.flex-center(row);
+        @include mixin.flex-center;
         align-items: start;
+        margin-top: 62px;
     }
 
     &__headline {
@@ -30,8 +60,13 @@ main {
 }
 
 .settings-component {
-    > ul {
-        list-style-type: none;
+    ul {
+        list-style: none;
+    }
+
+    &__li-item {
+        @include mixin.flex-center(row);
+        gap: 12px;
     }
 
     &__header {
@@ -44,4 +79,16 @@ main {
         font-weight: 700;
         font-size: 1.5rem;
     }
+}
+
+.right-column-settings {
+    @include mixin.flex-center;
+    align-items: flex-end;
+}
+
+.selected-settings-wrapper {
+    background-color: rgba(246, 246, 246, 1);
+    gap: 16px;
+    padding: 14px;
+    @include mixin.flex-center(row);
 }

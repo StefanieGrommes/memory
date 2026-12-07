@@ -1,2 +1,3 @@
-import "../SCSS/pages/_game-settings.scss";
+import '../SCSS/pages/_game-settings.scss';
+
 

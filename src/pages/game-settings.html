@@ -11,62 +11,95 @@
     <section class="settings">
         <header>
             <h1 class="settings__headline">Settings</h1>
-            <div class="settings__horizontal-seperator"><img src="/assets/horizontal-separator.svg" alt="yellow underline"></div>
+            <div class="settings__horizontal-seperator"><img src="/assets/horizontal-separator.svg"
+                    alt="yellow underline"></div>
         </header>
-<main>
-        <div class="left-column-settings">
-            <div class="settings-component game-theme">
-                <div class="settings-component__header">
-                    <div class="settings-component_img-wrapper"><img src="/assets/game-theme.svg" alt="color palette">
-                    </div>
-                    <span class="settings-component__headline">Game themes</span>
+        <main>
+            <div class="left-column-settings">
+                    <section class="settings-component game-theme">
+                        <div class="settings-component__header">
+                            <div class="settings-component_img-wrapper"><img src="/assets/game-theme.svg"
+                                    alt="color palette">
+                            </div>
+                            <span class="settings-component__headline">Game themes</span>
+                        </div>
+                        <ul>
+                        <li class="settings-component__li-item">
+                            <img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            <span>Code vibes</span>
+                            <div class="yellow-selector"><img src="/assets/yellow-selector.svg" alt=""></div>
+                        </li>
+
+                        <li class="settings-component__li-item">
+                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            </div><span>Foods theme</span>
+                            <div class="yellow-selector"><img src="/assets/yellow-selector.svg" alt=""></div>
+                        </li>
+                        </ul>
+                    </section>
+
+
+                    <section class="settings-component avatar">
+                        <div class="settings-component__header">
+                            <div class="settings-component_img-wrapper"><img src="/assets/avatar.svg" alt="">
+                            </div>
+                            <div class="settings-component__headline">Choose player</div>
+
+                        </div>
+                        <ul>
+                        <li class="settings-component__li-item">
+                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            </div><span>Blue</span>
+                            <div class="yellow-selector"><img src="/assets/yellow-selector.svg" alt=""></div>
+                        </li>
+                        <li class="settings-component__li-item">
+                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            </div><span>Orange</span>
+                            <div class="yellow-selector"><img src="/assets/yellow-selector.svg" alt=""></div>
+                        </li>
+
+                        </ul>
+                    </section>
+
+                    <section class="settings-component board-size">
+                        <div class="settings-component__header">
+                            <div class="settings-component_img-wrapper"><img src="/assets/board-size.svg" alt="">
+                            </div>
+                            <div class="settings-component__headline">Board size</div>
+
+                        </div>
+                        <ul>
+                        <li class="settings-component__li-item">
+                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            </div><span>16 cards</span>
+                            <div class="yellow-selector"><img src="/assets/yellow-selector.svg" alt=""></div>
+                        </li>
+                        <li class="settings-component__li-item">
+                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            </div><span>24 cards</span>
+                            <div class="yellow-selector"><img src="/assets/yellow-selector.svg" alt=""></div>
+                        </li>
+                        <li class="settings-component__li-item">
+                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            </div><span>36 cards</span>
+                            <div class="yellow-selector"><img src="/assets/yellow-selector.svg" alt=""></div>
+                        </li>
+                        </ul>
+                    </section>
+
+            </div>
+
+            <div class="right-column-settings">
+                <div class="right-column-settings__img-wrapper"><img src="/assets/code-vibes-theme.png" alt="code vibes"></div>
+                <div class="selected-settings-wrapper">
+                    <div class="selected">Game theme</div>
+                    <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
+                    <div class="selected">Player</div>
+                    <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
+                    <div class="selected">Board size</div>
+                    <button class="button button--small"><img class="button--small__img" src="/assets/small-btn-icon.svg" alt="play img">Start</button>
                 </div>
-                <ul>
-                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Gaming theme</li>
-                    <div class="yellow-selector"></div>
-                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Foods theme</li>
-                </ul>
             </div>
-
-            <div class="settings-component avatar">
-                <div class="settings-component__header">
-                     <div class="settings-component_img-wrapper"><img src="/assets/avatar.svg" alt="">
-                    </div>
-                    <div class="settings-component__headline">Choose player</div>
-
-                </div>
-                <ul>
-                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Blue</li>
-                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Orange</li>
-                </ul>
-
-            </div>
-            <div class="settings-component board-size">
-                <div class="settings-component__header">
-                    <div class="settings-component_img-wrapper"><img src="/assets/board-size.svg" alt="">
-                    </div>
-                    <div class="settings-component__headline">Board size</div>
-
-                </div>
-                <ul>
-                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>16 cards</li>
-                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>24 cards</li>
-                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>36 cards</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="right-column-settings">
-            <div class="right-column-settings__img-wrapper"><img src="" alt=""></div>
-            <div class="selected-settings-wrapper">
-                <div class="selected">Game theme</div>
-                <div class="seperator"></div>
-                <div class="selected">Player</div>
-                <div class="seperator"></div>
-                <div class="selected">Board size</div>
-                <button class="small-btn">Start</button>
-            </div>
-        </div>
         </main>
     </section>
 

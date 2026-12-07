@@ -1,0 +1,50 @@
+@use "../abstract/mixins.scss" as mixin;
+@use "sass:map";
+@use "../abstract/variables.scss" as vars;
+
+.button {
+  gap: 20px;
+  border: unset;
+  padding: 24px;
+  transition: transform 0.25s ease-in-out;
+  @include mixin.flex-center(row);
+
+  > span {
+    font-size: 2.5rem;
+    font-family: "Red Rose", sans-serif;
+    font-weight: 700;
+  }
+
+  &__img--left {
+    transition: transform 0.25s ease-in-out;
+  }
+
+  &__img--right svg {
+      overflow: visible;
+
+  }
+
+  &--secondary {
+    margin-top: 85px;
+    background-color: map.get(vars.$colors, secondary_btn);
+    color: map-get(vars.$colors, primary_dark);
+
+    &:hover {
+      transform: scale(1.07, 1.04);
+
+      .button__img--left {
+        transform: rotateZ(-25.77deg);
+      }
+
+      .button__img--right {
+        transform: scale(1.09);
+
+
+      }
+    }
+  }
+}
+
+//Secondary btn
+//small btn
+//Radial btn

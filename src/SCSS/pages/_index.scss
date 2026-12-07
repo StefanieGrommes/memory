@@ -1,0 +1,40 @@
+@use '../abstract/mixins.scss' as mixin;
+
+.welcome-wrapper {
+    @include mixin.flex-center;
+}
+
+.playtime-text {
+
+    text-align: start;
+    margin: 0;
+    line-height: 1;
+
+    &__title {
+        font-size: 140px;
+        margin: 0;
+    }
+
+    &__slogan {
+        font-family: 'Almarai', sans-serif;
+        font-weight: 400;
+        font-size: 3rem;
+        margin: 0;
+    }
+}
+
+.bg-image-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: -88px;
+    width: 414px;
+    aspect-ratio: 414/363;
+
+    > img {
+        display: block;
+        object-fit: contain;
+        width: 100%;
+        height: 100%;
+    }
+}
+

@@ -1,0 +1,47 @@
+@use "../abstract/variables.scss" as vars;
+@use "../abstract/mixins.scss" as mixin;
+body {
+    background-color: white;
+    color: map-get(vars.$colors, primary_dark);
+    font-family: 'Almarai', sans-serif;
+}
+
+main {
+    @include mixin.flex-center;
+    flex-direction: row;
+}
+
+.settings {
+    > header {
+        @include mixin.flex-center(row);
+        align-items: start;
+    }
+
+    &__headline {
+        font-size: 3.375rem;
+        font-family: 'Red Rose', sans-serif;
+        font-weight: 700;
+        @include mixin.zero-padding;
+    }
+
+    &__horizontal-seperator {
+         @include mixin.zero-padding;
+    }
+}
+
+.settings-component {
+    > ul {
+        list-style-type: none;
+    }
+
+    &__header {
+        display: flex;
+        gap: 8px;
+
+    }
+
+    &__headline {
+        font-weight: 700;
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory - Settings</title>
+</head>
+
+<body>
+    <section class="settings">
+        <header>
+            <h1 class="settings__headline">Settings</h1>
+            <div class="settings__horizontal-seperator"><img src="/assets/horizontal-separator.svg" alt="yellow underline"></div>
+        </header>
+<main>
+        <div class="left-column-settings">
+            <div class="settings-component game-theme">
+                <div class="settings-component__header">
+                    <div class="settings-component_img-wrapper"><img src="/assets/game-theme.svg" alt="color palette">
+                    </div>
+                    <span class="settings-component__headline">Game themes</span>
+                </div>
+                <ul>
+                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Gaming theme</li>
+                    <div class="yellow-selector"></div>
+                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Foods theme</li>
+                </ul>
+            </div>
+
+            <div class="settings-component avatar">
+                <div class="settings-component__header">
+                     <div class="settings-component_img-wrapper"><img src="/assets/avatar.svg" alt="">
+                    </div>
+                    <div class="settings-component__headline">Choose player</div>
+
+                </div>
+                <ul>
+                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Blue</li>
+                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>Orange</li>
+                </ul>
+
+            </div>
+            <div class="settings-component board-size">
+                <div class="settings-component__header">
+                    <div class="settings-component_img-wrapper"><img src="/assets/board-size.svg" alt="">
+                    </div>
+                    <div class="settings-component__headline">Board size</div>
+
+                </div>
+                <ul>
+                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>16 cards</li>
+                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>24 cards</li>
+                    <li><div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>36 cards</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="right-column-settings">
+            <div class="right-column-settings__img-wrapper"><img src="" alt=""></div>
+            <div class="selected-settings-wrapper">
+                <div class="selected">Game theme</div>
+                <div class="seperator"></div>
+                <div class="selected">Player</div>
+                <div class="seperator"></div>
+                <div class="selected">Board size</div>
+                <button class="small-btn">Start</button>
+            </div>
+        </div>
+        </main>
+    </section>
+
+    <script type="module" src="../scripts/game-settings.ts"></script>
+</body>
+
+</html>

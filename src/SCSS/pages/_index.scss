@@ -1,4 +1,6 @@
-@use "../abstract/mixins.scss" as mixin;
+@use '../abstract/mixins.scss' as mixin;
+@use '../abstract/variables.scss' as vars;
+@use 'sass:map';
 
 body {
   display: flex;

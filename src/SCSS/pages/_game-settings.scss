@@ -8,6 +8,7 @@
 @use '../abstract/functions';
 @use '../abstract/variables.scss' as vars;
 @use '../abstract/mixins.scss' as mixin;
+@use 'sass:map';
 
 body {
     background-color: white;
@@ -19,15 +20,18 @@ body {
 main {
     @include mixin.flex-center(row);
     justify-content: space-between;
-    align-items: flex-start;
+    align-content: space-between;
     width: 100%;
     max-width: 1100px;
+    height: 539px;
 }
 
 .left-column-settings {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    justify-content: space-between;
+    height: 100%;
+    gap: 54px;
 
     ul {
         @include mixin.flex-center;
@@ -40,11 +44,13 @@ main {
     width: 100%;
     max-width: 1100px;
     margin-inline: auto;
+    box-sizing: border-box;
+    padding-top: clamp(24px, 10vh, 118px);
 
     > header {
         @include mixin.flex-center;
         align-items: start;
-        margin-top: 62px;
+        margin-bottom: 62px;
     }
 
     &__headline {
@@ -62,6 +68,8 @@ main {
 .settings-component {
     ul {
         list-style: none;
+        gap: 10px;
+        margin-top: 16px;
     }
 
     &__li-item {
@@ -84,11 +92,29 @@ main {
 .right-column-settings {
     @include mixin.flex-center;
     align-items: flex-end;
+    justify-content: space-between;
+    height: 100%;
 }
 
 .selected-settings-wrapper {
     background-color: rgba(246, 246, 246, 1);
     gap: 16px;
-    padding: 14px;
+    padding: 14px 20px;
     @include mixin.flex-center(row);
 }
+
+.hidden {
+    visibility: hidden;
+}
+
+.visible {
+    visibility: visible;
+}
+
+@media screen and (max-width: 1280px) {
+    .settings {
+        padding-left: clamp(8px, 1.5vw, 24px);
+        padding-right: clamp(8px, 1.5vw, 24px);
+    }
+}
+

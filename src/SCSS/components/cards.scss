@@ -1,8 +1,10 @@
 .card {
-  height: 100px;
+  height: 120px;
   aspect-ratio: 1 / 1;
   background-color: transparent;
   border: none;
+  padding: 0;
+
 
     &__inner {
         position: relative;
@@ -15,13 +17,13 @@
     &__face {
         position: absolute;
         inset: 0;
-        background-color: black;
+
         backface-visibility: hidden;
 
 
         &--back {
             transform: rotateY(180deg);
-            background-color: red;
+
         }
     }
 

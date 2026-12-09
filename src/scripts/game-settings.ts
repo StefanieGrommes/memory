@@ -5,7 +5,7 @@ const BULLET_SELECTED = "/assets/ul-bullet-selected.svg";
 const CODE_VIBES_IMG = "/assets/code-vibes-theme.svg";
 const FOOD_THEME_IMG = "/assets/food-theme.svg";
 
-init();
+window.addEventListener("load", init);
 
 function init() {
   findSelectedTheme();
@@ -117,6 +117,15 @@ function updateStartBtn() {
   const startBtn = document.querySelector(
     ".button--small",
   ) as HTMLButtonElement;
+  redirectToGame(startBtn);
   if (!startBtn) return;
   startBtn.disabled = !allSectionsSelected();
+}
+
+function redirectToGame(startBtn:HTMLButtonElement) {
+  if (startBtn) {
+    startBtn.addEventListener("click", () => {
+      location.href = "./game.html";
+    });
+  }
 }

@@ -1,7 +1,7 @@
 import "./SCSS/main.scss";
 
 const secondaryBtn = document.querySelector(".button--secondary");
-init();
+window.addEventListener("load", init);
 
 function init() {
   changeBtnElements();

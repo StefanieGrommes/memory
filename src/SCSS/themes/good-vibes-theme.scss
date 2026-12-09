@@ -1,0 +1,6 @@
+@use '../abstract/variables.scss' as vars;
+@use 'sass:map';
+
+body {
+    background-color: map-get(vars.$colors, primary_dark);
+}

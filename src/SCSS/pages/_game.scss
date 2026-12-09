@@ -1,0 +1,42 @@
+@use '../base/styles';
+@use '../base/typography';
+@use '../components/buttons';
+@use '../components/cards';
+@use '../layout/layout';
+@use '../themes/good-vibes-theme';
+@use '../themes/food-theme';
+@use '../abstract/functions';
+@use '../abstract/variables.scss' as vars;
+@use '../abstract/mixins.scss' as mixin;
+@use 'sass:map';
+
+body {
+    display: grid;
+    grid-template-rows: 40px 1fr;
+
+    grid-template-areas: "header" "main";
+    padding: 40px 110px;
+}
+
+header {
+    grid-area: header;
+    width: 100%;
+    box-sizing: border-box;
+    @include mixin.flex-center(row);
+    justify-content: space-between;
+
+}
+main {
+    grid-area: main;
+    width: 528px;
+    height: 528px;
+    margin-top: 54px;
+}
+
+.field {
+    @include mixin.flex-center(row);
+    flex-wrap: wrap;
+    gap: 16px;
+
+}
+

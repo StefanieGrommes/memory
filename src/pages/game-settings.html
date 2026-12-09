@@ -16,7 +16,7 @@
         </header>
         <main>
             <div class="left-column-settings">
-                    <section class="settings-component game-theme">
+                    <section class="settings-component" data-key="game-theme">
                         <div class="settings-component__header">
                             <div class="settings-component_img-wrapper"><img src="/assets/game-theme.svg"
                                     alt="color palette">
@@ -39,7 +39,7 @@
                     </section>
 
 
-                    <section class="settings-component avatar">
+                    <section class="settings-component" data-key="avatar">
                         <div class="settings-component__header">
                             <div class="settings-component_img-wrapper"><img src="/assets/avatar.svg" alt="">
                             </div>
@@ -61,7 +61,7 @@
                         </ul>
                     </section>
 
-                    <section class="settings-component board-size">
+                    <section class="settings-component" data-key="board-size">
                         <div class="settings-component__header">
                             <div class="settings-component_img-wrapper"><img src="/assets/board-size.svg" alt="">
                             </div>
@@ -90,14 +90,14 @@
             </div>
 
             <div class="right-column-settings">
-                <div class="right-column-settings__img-wrapper"><img id="right-column__img" src="/assets/code-vibes-theme.png" alt="code vibes"></div>
+                <div class="right-column-settings__img-wrapper"><img id="right-column__img" src="/assets/code-vibes-theme.svg" alt="code vibes"></div>
                 <div class="selected-settings-wrapper">
-                    <div class="selected">Game theme</div>
+                    <div class="selected-settings-wrapper__game-theme" data-target="game-theme">Game theme</div>
                     <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
-                    <div class="selected">Player</div>
+                    <div class="selected-settings-wrapper__avatar" data-target="avatar">Player</div>
                     <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
-                    <div class="selected">Board size</div>
-                    <button class="button button--small"><img class="button--small__img" src="/assets/small-btn-icon.svg" alt="play img">Start</button>
+                    <div class="selected-settings-wrapper__board-size" data-target="board-size">Board size</div>
+                    <button class="button button--small" disabled><img class="button--small__img" src="/assets/small-btn-icon.svg" alt="play img">Start</button>
                 </div>
             </div>
         </main>

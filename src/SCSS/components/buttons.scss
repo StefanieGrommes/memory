@@ -6,6 +6,7 @@
   gap: 20px;
   border: unset;
   padding: 24px;
+  cursor: pointer;
   transition: transform 0.25s ease-in-out;
   @include mixin.flex-center(row);
 
@@ -53,7 +54,7 @@
       background-color: map.get(vars.$colors, disabled_btn);
     }
 
-    &:hover {
+    &:hover:not(:disabled) {
       transform: scale(1.1, 1.13);
 
       .button--small__img {

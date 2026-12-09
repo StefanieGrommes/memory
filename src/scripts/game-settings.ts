@@ -1,14 +1,14 @@
-import '../SCSS/pages/_game-settings.scss';
+import "../SCSS/pages/_game-settings.scss";
 
 const BULLET = "/assets/ul-bullet-default.svg";
 const BULLET_SELECTED = "/assets/ul-bullet-selected.svg";
-const CODE_VIBES_IMG = "/assets/code-vibes-theme.png";
-const FOOD_THEME_IMG = "/assets/food-theme.png";
+const CODE_VIBES_IMG = "/assets/code-vibes-theme.svg";
+const FOOD_THEME_IMG = "/assets/food-theme.svg";
 
 init();
 
 function init() {
-    findSelectedTheme();
+  findSelectedTheme();
 }
 
 function findSelectedTheme() {
@@ -18,70 +18,71 @@ function findSelectedTheme() {
   });
 }
 
-function addSelectionListeners(component:Element) {
+function addSelectionListeners(component: Element) {
   component.addEventListener("mouseover", (event) => {
     const selectedItem = getListItem(event);
-    if(!selectedItem) return;
+    if (!selectedItem) return;
     updateThemeImage(selectedItem);
-    if(selectedItem.classList.contains("is-selected")) return;
+    if (selectedItem.classList.contains("is-selected")) return;
     setSelected(selectedItem, true);
-
-});
-component.addEventListener("mouseout", (event) => {
+  });
+  component.addEventListener("mouseout", (event) => {
     const selectedItem = getListItem(event);
-    if(!selectedItem) return;
+    if (!selectedItem) return;
     restoreThemeImage(component);
-    if(selectedItem.classList.contains("is-selected")) return;
+    if (selectedItem.classList.contains("is-selected")) return;
     setSelected(selectedItem, false);
-});
-component.addEventListener("click",(event) => {
+  });
+  component.addEventListener("click", (event) => {
     const selectedItem = getListItem(event);
-    if(!selectedItem) return;
+    if (!selectedItem) return;
+    changeSelectionWrapper(selectedItem);
     resetSelection(component);
     selectedItem.classList.add("is-selected");
     setSelected(selectedItem, true);
     updateThemeImage(selectedItem);
-} )
+    updateStartBtn();
+  });
 }
 
-
-function getListItem(event:Event) {
-    if(!(event.target instanceof Element)) return null;
-    return event.target.closest(".settings-component__li-item");
+function getListItem(event: Event) {
+  if (!(event.target instanceof Element)) return null;
+  return event.target.closest(".settings-component__li-item");
 }
 
 function setSelected(selectedItem: Element, isSelected: boolean) {
-    const img = selectedItem.querySelector("img");
-    const yellowSelector = selectedItem.querySelector(".yellow-selector");
-    if(!img || !yellowSelector) return;
-    if(isSelected) {
-        img.src = BULLET_SELECTED;
-        yellowSelector.classList.remove("hidden");
-        yellowSelector.classList.add("visible");
-    }
-    else {
-        img.src = BULLET;
-        yellowSelector.classList.remove("visible");
-        yellowSelector.classList.add("hidden");
-    }
+  const img = selectedItem.querySelector("img");
+  const yellowSelector = selectedItem.querySelector(".yellow-selector");
+  if (!img || !yellowSelector) return;
+  if (isSelected) {
+    img.src = BULLET_SELECTED;
+    yellowSelector.classList.remove("hidden");
+    yellowSelector.classList.add("visible");
+  } else {
+    img.src = BULLET;
+    yellowSelector.classList.remove("visible");
+    yellowSelector.classList.add("hidden");
+  }
 }
 
-function resetSelection(gameThemeList:Element) {
-   const selectedItems = gameThemeList.querySelectorAll(".is-selected");
+function resetSelection(gameThemeList: Element) {
+  const selectedItems = gameThemeList.querySelectorAll(".is-selected");
   selectedItems.forEach((selectedItem) => {
     selectedItem.classList.remove("is-selected");
     setSelected(selectedItem, false);
   });
 }
 
-function setRightImg(path:string) {
-    const rightColumnImage = document.getElementById("right-column__img") as HTMLImageElement;
-    if(!rightColumnImage) return;
-    rightColumnImage.src = path;
+function setRightImg(path: string) {
+  const rightColumnImage = document.getElementById(
+    "right-column__img",
+  ) as HTMLImageElement;
+  if (!rightColumnImage) return;
+  rightColumnImage.src = path;
 }
 
-function updateThemeImage(selectedItem:Element) {
-      if (selectedItem.classList.contains("code-vibes")) {
+function updateThemeImage(selectedItem: Element) {
+  if (selectedItem.classList.contains("code-vibes")) {
     setRightImg(CODE_VIBES_IMG);
   }
   if (selectedItem.classList.contains("food-vibes")) {
@@ -89,14 +90,33 @@ function updateThemeImage(selectedItem:Element) {
   }
 }
 
-function restoreThemeImage(component:Element) {
-    const clickedItem = component.querySelector("is-selected");
-    if(!clickedItem) return;
-    updateThemeImage(clickedItem);
+function restoreThemeImage(component: Element) {
+  const clickedItem = component.querySelector(".is-selected");
+  if (!clickedItem) return;
+  updateThemeImage(clickedItem);
 }
 
+function changeSelectionWrapper(selectedItem: Element) {
+  const section = selectedItem.closest(".settings-component") as HTMLElement;
+  if (!section) return;
+  const content = selectedItem.querySelector("span")?.textContent;
+  if (!content) return;
+  const key = section.dataset.key;
+  document.querySelector(`[data-target="${key}"]`)!.textContent = content;
+}
 
+function allSectionsSelected(): boolean {
+  const sections = document.querySelectorAll(".settings-component");
+  const sectionsArray = Array.from(sections);
+  return sectionsArray.every(
+    (section) => section.querySelector(".is-selected") !== null,
+  );
+}
 
-
-
-
+function updateStartBtn() {
+  const startBtn = document.querySelector(
+    ".button--small",
+  ) as HTMLButtonElement;
+  if (!startBtn) return;
+  startBtn.disabled = !allSectionsSelected();
+}

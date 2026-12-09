@@ -75,7 +75,13 @@ main {
     &__li-item {
         @include mixin.flex-center(row);
         gap: 12px;
+        font-weight: 400;
+
+        &.is-selected {
+            font-weight: 700;
+        }
     }
+
 
     &__header {
         display: flex;
@@ -97,10 +103,23 @@ main {
 }
 
 .selected-settings-wrapper {
+    width: 546px;
     background-color: rgba(246, 246, 246, 1);
     gap: 16px;
     padding: 14px 20px;
     @include mixin.flex-center(row);
+
+    &__game-theme {
+        width: 120px;
+    }
+
+    &__avatar {
+        width: 68px;
+    }
+
+    &__board-size {
+        width: 94px;
+    }
 }
 
 .hidden {

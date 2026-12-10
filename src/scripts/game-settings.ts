@@ -100,9 +100,12 @@ function changeSelectionWrapper(selectedItem: Element) {
   const section = selectedItem.closest(".settings-component") as HTMLElement;
   if (!section) return;
   const content = selectedItem.querySelector("span")?.textContent;
-  if (!content) return;
+  if (!content || !section) return;
   const key = section.dataset.key;
   document.querySelector(`[data-target="${key}"]`)!.textContent = content;
+  if (key === "board-size"){
+    sessionStorage.setItem("pairCount", String(parseInt(content) / 2));
+  }
 }
 
 function allSectionsSelected(): boolean {

@@ -42,7 +42,10 @@ const cardsImg = {
   ]
 }
 const fieldRef = document.getElementById("field");
-let pairCount = 8; // nur als Bsp
+const main = document.querySelector("main");
+let pairCount = Number(sessionStorage.getItem("pairCount")) || 8; //fallback 8 wenn man direkt game.html eingibt
+let isLocked : boolean = false;
+let openCards: HTMLButtonElement[] = [];
 
 window.addEventListener("load", init);
 
@@ -50,12 +53,21 @@ function init() {
   generateCards(pairCount);
   shuffleCards();
   flipCard();
+  exitGame();
 }
 
 function generateCards(pairCount:number) {
   if (!fieldRef) return;
   const images = cardsImg["code-vibes"].slice(0, pairCount); //mache ein neues Array, das von index 0 bis inkl. index paircount-1  geht
   const deck = [...images, ...images]; // alle karten 2 mal nehmen
+  if (pairCount > 8) {
+    if (!fieldRef) return;
+    fieldRef.style.gap = "6px";
+  }
+   else {
+    if(!main) return;
+    main.style.width = "644px";
+  }
   fieldRef.innerHTML = "";
   for(const img of deck){
   fieldRef.innerHTML +=`<button type="button" class="card">
@@ -77,14 +89,45 @@ function shuffleCards() {
 }
 
 function flipCard() {
-  if (fieldRef) {
-    fieldRef.addEventListener("click", (e) => {
-      const card = (e.target as HTMLElement).closest(
+  if (!fieldRef) return;
+    fieldRef.addEventListener("click", (turn) => {
+      const currentFlippedcard = (turn.target as HTMLElement).closest(
         ".card",
       ) as HTMLButtonElement;
-      if (card) {
-        card.classList.toggle("is-flipped");
-      }
+      if(!currentFlippedcard || isLocked) return;
+      if(currentFlippedcard.classList.contains("is-flipped")) return;
+        currentFlippedcard.classList.add("is-flipped");
+      openCards.push(currentFlippedcard);
+      if(openCards.length === 2) checkMatches();
     });
+}
+
+function getSrc(currentFlippedcard:HTMLElement) {
+  return currentFlippedcard.querySelector<HTMLImageElement>(".card__face--back img")?.src;
+}
+
+function checkMatches() {
+const first = openCards[0];
+const second = openCards[1];
+openCards = [];
+  if (getSrc(first) === getSrc(second)) {
+    first.classList.add("is-matched");
+    second.classList.add("is-matched");
+    return;
   }
+isLocked = true;
+setTimeout(() => {
+   first.classList.remove("is-flipped");
+    second.classList.remove("is-flipped");
+    isLocked = false;
+}, 2000);
+}
+
+function exitGame() {
+  const exitBtn = document.getElementById("exit-btn") as HTMLButtonElement;
+ if(exitBtn){
+  exitBtn.addEventListener("click", () => {
+    window.location.href="./game-settings.html";
+  })
+ }
 }

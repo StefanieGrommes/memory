@@ -24,7 +24,7 @@
     overflow: visible;
   }
 
-  &--secondary {
+  &--primary {
     margin-top: 85px;
     background-color: map.get(vars.$colors, secondary_btn);
     color: map-get(vars.$colors, primary_dark);
@@ -41,6 +41,34 @@
       }
     }
   }
+
+  &--secondary {
+  gap: 10px;
+  padding: 16px 24px;
+  margin-top: 0;
+  background-color: map.get(vars.$colors, code_bg);
+  border: 1px solid map-get(vars.$colors, code_main);
+  box-sizing: border-box;
+  transition: all 0.2 ease-in-out;
+
+
+  > span {
+    color: white;
+    font-family: "Red Rose", sans-serif;
+    font-size: 1.5rem;
+  }
+
+  > img {
+    width: 30px;
+    height: 30px;
+  }
+
+  &:hover {
+    border: 3px solid map-get(vars.$colors, code_main);
+    box-shadow: 4px 4px 4px rgba(map-get(vars.$colors, code_main), 0.2);
+    margin: -2px;
+  }
+}
 
   &--small {
     background-color: map.get(vars.$colors, secondary_btn);

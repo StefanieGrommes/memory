@@ -1,6 +1,6 @@
 import "./SCSS/main.scss";
 
-const secondaryBtn = document.querySelector(".button--secondary");
+const primaryBtn = document.querySelector(".button--primary");
 window.addEventListener("load", init);
 
 function init() {
@@ -12,19 +12,19 @@ function changeBtnElements() {
   const arrowImg = document.getElementById(
     "arrow-img",
   ) as HTMLImageElement | null;
-  if (secondaryBtn && arrowImg) {
-    secondaryBtn.addEventListener("mouseover", () => {
+  if (primaryBtn && arrowImg) {
+    primaryBtn.addEventListener("mouseover", () => {
       arrowImg.src = "./assets/arrow-for-btn-hover.svg";
     });
-    secondaryBtn.addEventListener("mouseleave", () => {
+    primaryBtn.addEventListener("mouseleave", () => {
       arrowImg.src = "./assets/arrow-for-btn.svg";
     });
   }
 }
 
 function redirectToSettings() {
-  if (secondaryBtn) {
-    secondaryBtn.addEventListener("click", () => {
+  if (primaryBtn) {
+    primaryBtn.addEventListener("click", () => {
       location.href = "./pages/game-settings.html";
     });
   }

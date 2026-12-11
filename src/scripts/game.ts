@@ -43,17 +43,32 @@ const cardsImg = {
 }
 const fieldRef = document.getElementById("field");
 const main = document.querySelector("main");
+const currentPlayerImg = document.querySelector<HTMLImageElement>(".current-player img");
+const winnerImgRef = document.querySelector<HTMLImageElement>(".winner img");
 let pairCount = Number(sessionStorage.getItem("pairCount")) || 8; //fallback 8 wenn man direkt game.html eingibt
 let isLocked : boolean = false;
 let openCards: HTMLButtonElement[] = [];
-
+let bluePoints: number = 0;
+let orangePoints: number = 0;
 window.addEventListener("load", init);
+let myPlayer:string|null = null;
+let currentPlayer:string|null = null;
+let matchedPairs:number = 0;
+
+
 
 function init() {
+  setMyPlayer();
   generateCards(pairCount);
   shuffleCards();
   flipCard();
   exitGame();
+}
+
+function setMyPlayer() {
+  myPlayer = sessionStorage.getItem("myPlayer");
+  if(!myPlayer) return;
+  currentPlayer = sessionStorage.getItem("currentPlayer");
 }
 
 function generateCards(pairCount:number) {
@@ -113,6 +128,9 @@ openCards = [];
   if (getSrc(first) === getSrc(second)) {
     first.classList.add("is-matched");
     second.classList.add("is-matched");
+    matchedPairs ++;
+    calculatePoints();
+    if (matchedPairs == pairCount) checkWinner();
     return;
   }
 isLocked = true;
@@ -121,12 +139,70 @@ setTimeout(() => {
     second.classList.remove("is-flipped");
     isLocked = false;
 }, 2000);
+setTimeout(() => {
+  changePlayer();
+}, 2500);
 }
+
+
+function changePlayer() {
+  if(!currentPlayerImg) return;
+ switch(currentPlayer){
+  case "blue":
+    currentPlayer = "orange";
+    currentPlayerImg.src = "/assets/orange-player-frame.svg"
+    sessionStorage.setItem("currentPlayer", "orange");
+    break;
+  case "orange":
+    currentPlayer = "blue";
+    currentPlayerImg.src = "/assets/blue-player-frame.svg"
+    sessionStorage.setItem("currentPlayer", "blue");
+ }
+}
+
+function calculatePoints() {
+  let currentPlayer = sessionStorage.getItem("currentPlayer");
+
+  switch(currentPlayer){
+  case "blue":
+    bluePoints+= 1;
+    sessionStorage.setItem("bluePoints", String(bluePoints));
+    break;
+    case "orange":
+    orangePoints+= 1;
+    sessionStorage.setItem("orangePoints", String(orangePoints));
+    break;
+  }
+
+
+
+}
+
+function checkWinner() {
+   window.location.href = "./game-over.html";
+   setTimeout(() => {
+    window.location.href = "./winner.html";
+   }, 2000);
+   if(!winnerImgRef)return;
+   if(myPlayer === "blue" && bluePoints > orangePoints) {
+    winnerImgRef.src = "/assets/chess-pawn-blue.svg"
+   }
+   if(myPlayer === "blue" && bluePoints == orangePoints){
+     window.location.href = "./draw.html";
+    }
+   if(myPlayer === "orange" && bluePoints > orangePoints)
+    {
+    winnerImgRef.src = "/assets/chess-pawn-blue.svg"
+   }
+   sessionStorage.clear();
+  }
+
 
 function exitGame() {
   const exitBtn = document.getElementById("exit-btn") as HTMLButtonElement;
  if(exitBtn){
   exitBtn.addEventListener("click", () => {
+    sessionStorage.clear();
     window.location.href="./game-settings.html";
   })
  }

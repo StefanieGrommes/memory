@@ -4,6 +4,7 @@ const primaryBtn = document.querySelector(".button--primary");
 window.addEventListener("load", init);
 
 function init() {
+  sessionStorage.clear();
   changeBtnElements();
   redirectToSettings();
 }

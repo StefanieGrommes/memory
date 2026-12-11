@@ -103,10 +103,11 @@ main {
 }
 
 .selected-settings-wrapper {
-    width: 546px;
+    width: 600px;
     background-color: rgba(246, 246, 246, 1);
     gap: 16px;
     padding: 14px 20px;
+        text-align: center;
     @include mixin.flex-center(row);
 
     &__game-theme {
@@ -118,7 +119,7 @@ main {
     }
 
     &__board-size {
-        width: 94px;
+        width: 100px;
     }
 }
 

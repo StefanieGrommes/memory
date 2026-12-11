@@ -103,8 +103,15 @@ function changeSelectionWrapper(selectedItem: Element) {
   if (!content || !section) return;
   const key = section.dataset.key;
   document.querySelector(`[data-target="${key}"]`)!.textContent = content;
-  if (key === "board-size"){
+  if (key === "board-size") {
     sessionStorage.setItem("pairCount", String(parseInt(content) / 2));
+  }
+  if(key === "avatar") {
+     sessionStorage.setItem("myPlayer", content.toLowerCase());
+     sessionStorage.setItem("currentPlayer", content.toLowerCase());
+  }
+  if(key === "game-theme") {
+     sessionStorage.setItem("theme", content);
   }
 }
 

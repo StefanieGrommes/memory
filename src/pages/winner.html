@@ -6,11 +6,14 @@
     <title>Memory - Winner</title>
 </head>
 <body>
-    <header><img src="./assets/confetti.svg" alt=""></header>
-    <h2>The winner is</h2>
-    <h1>ORANGE PLAYER</h1>
-    <div class="winner"><img src="/assets/chess-pawn-orange.svg" alt=""></div>
+    <header><img src="/assets/confetti.svg" alt="confetti"></header>
+    <main class="winner">
+        <div class="winner__text"><h2>The winner is</h2>
+    <h1 id="winner-avatar-text">ORANGE PLAYER</h1></div>
+
+    <div class="winner__img"><img src="/assets/chess-pawn-orange.svg" alt=""></div>
 <button class="button button--secondary" id="back-to-start-btn"><span>Back to start</span></button>
+</main>
 <script type="module" src="../scripts/end.ts"></script>
 </body>
 </html>

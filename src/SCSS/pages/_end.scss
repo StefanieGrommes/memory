@@ -2,9 +2,44 @@
 @use '../base/typography';
 @use '../components/buttons';
 @use '../layout/layout';
-@use '../themes/good-vibes-theme';
-@use '../themes/food-theme';
 @use '../abstract/functions';
 @use '../abstract/variables.scss' as vars;
 @use '../abstract/mixins.scss' as mixin;
 @use 'sass:map';
+
+body {
+    @include mixin.flex-center;
+}
+
+header {
+    width: 100%;
+    display:flex;
+    justify-content: center;
+}
+
+main {
+    justify-content: start;
+    gap: 64px;
+}
+
+.winner {
+    &__text {
+        text-align: center;
+        gap: 8px;
+        font-family: 'Red Rose', sans-serif;
+
+        >h1 {
+            font-weight: 700;
+            font-size: 3.75rem;
+            margin: 0;
+            color: map-get(vars.$colors, orange_player);
+        }
+
+        >h2 {
+            font-weight: 400;
+            font-size: 2.5rem;
+            margin: 0;
+            color: white;
+        }
+    }
+}

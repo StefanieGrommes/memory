@@ -46,11 +46,8 @@
   gap: 10px;
   padding: 16px 24px;
   margin-top: 0;
-  background-color: map.get(vars.$colors, code_bg);
-  border: 1px solid map-get(vars.$colors, code_main);
   box-sizing: border-box;
   transition: all 0.2 ease-in-out;
-
 
   > span {
     color: white;
@@ -92,5 +89,4 @@
   }
 }
 
-//Secondary btn
-//Radial btn
+

@@ -1,4 +1,5 @@
 @use '../abstract/variables.scss' as vars;
+@use "../abstract/mixins.scss" as mixin;
 
 body {
     background-color: white;
@@ -6,4 +7,79 @@ body {
 
 header {
     background-color: map-get(vars.$colors, food_bg);
+    padding: 24px;
+}
+
+.score {
+     background-color: white;
+     border-radius: 10px;
+     gap: 40px;
+    padding: 8px 16px;
+    &__player {
+        gap: 4px;
+
+        > span {
+        font-family: 'Delius Unicase', sans-serif;
+        font-size: 1.875rem;
+        font-weight: 700;
+        }
+    }
+}
+
+#score-blue {
+    color: map-get(vars.$colors, blue_player_food);
+}
+
+#score-orange {
+    color: map-get(vars.$colors, orange_player_food);
+}
+
+.current-player {
+    font-family: 'Klee One', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: rgba(164, 82, 18, 1);
+    gap: 18px;
+
+    &__img-wrapper {
+        @include mixin.flex-center(row);
+        background-color: map-get(vars.$colors, blue_player_food);
+        border-radius: 8px;
+        width: 41px;
+        height: 40px;
+    }
+}
+
+.button--food {
+    border: 3px solid map-get(vars.$colors, exit_btn_food);
+    border-radius: 10px;
+    background-color: rgba(255, 249, 242, 1);
+    box-sizing: border-box;
+
+    &:hover {
+        background-color:map-get(vars.$colors, exit_btn_food);
+        border-color: map-get(vars.$colors, exit_btn_food);
+        margin: 0;
+        box-shadow: none;
+
+        > span {
+            color:  rgba(255, 249, 242, 1);
+        }
+
+        > svg path {
+            fill: rgba(255, 249, 242, 1);
+        }
+    }
+
+    >span {
+        color: map-get(vars.$colors, exit_btn_food);
+        font-family: 'Delius Unicase', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    >svg {
+        width: 22px;
+        height: 22px;
+    }
 }

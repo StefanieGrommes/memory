@@ -18,6 +18,8 @@ body {
 header {
   grid-area: header;
   width: 100%;
+  width: 1220px;
+  height: 102px;
   box-sizing: border-box;
   @include mixin.flex-center(row);
   justify-content: space-between;
@@ -29,48 +31,21 @@ main {
   height: 750px;
   margin-top: 54px;
   justify-self: center;
+  justify-content: flex-start;
 }
 
 .score {
   @include mixin.flex-center(row);
   gap: 20px;
   padding: 16px 20px;
-  background-color: map.get(vars.$colors, code_bg);
-
-  &__player {
-    @include mixin.flex-center(row);
-    font-family: "Red Rose", sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    gap: 5px;
-
-    > img {
-        width: 24px;
-        height: 20px;
-    }
-
-    &--blue {
-      color: map.get(vars.$colors, blue_player);
-    }
-
-    &--orange {
-      color: map.get(vars.$colors, orange_player);
-    }
-  }
+    &__player {
+      @include mixin.flex-center(row);
+}
 }
 
 .current-player {
   @include mixin.flex-center(row);
-  color: white;
-  font-family: "Red Rose", sans-serif;
-  font-size: 1.625rem;
-  font-weight: 400;
-  gap: 8px;
-
-  > img {
-    width: 29px;
-    height: 24px;
-  }
+    color: white;
 }
 
 .field {

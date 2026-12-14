@@ -1,6 +1,49 @@
 @use '../abstract/variables.scss' as vars;
+@use "../abstract/mixins.scss" as mixin;
 @use 'sass:map';
 
 body {
     background-color: map-get(vars.$colors, primary_dark);
+}
+
+.score {
+    background-color: map.get(vars.$colors, code_bg);
+
+    &__player {
+    font-family: "Red Rose", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    gap: 5px;
+
+    > img {
+        width: 24px;
+        height: 20px;
+    }
+
+    &--blue {
+      color: map.get(vars.$colors, blue_player_code);
+    }
+
+    &--orange {
+      color: map.get(vars.$colors, orange_player_code);
+    }
+  }
+
+}
+
+.current-player {
+  font-family: "Red Rose", sans-serif;
+  font-size: 1.625rem;
+  font-weight: 400;
+  gap: 8px;
+
+  > img {
+    width: 29px;
+    height: 24px;
+  }
+}
+
+.button--secondary {
+    background-color: map.get(vars.$colors, code_bg);
+  border: 1px solid map-get(vars.$colors, code_main);
 }

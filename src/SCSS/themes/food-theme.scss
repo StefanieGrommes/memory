@@ -10,6 +10,64 @@ header {
     padding: 24px;
 }
 
+.exit-dialog {
+    border-radius: 20px;
+
+    > span {
+        font-family:'Klee One', sans-serif;
+        font-weight: 600;
+        font-size: 1.75rem;
+        color: rgba(164, 82, 18, 1);
+    }
+}
+
+#back-to-game-btn {
+    background-color: rgba(255, 171, 62, 1);
+
+    > span {
+        color: white;
+    }
+
+    &:hover {
+        background-color: map-get(vars.$colors, exit_btn_food);
+    }
+}
+
+#back-to-game-btn,
+#quit-game-btn {
+    position: relative;
+    box-sizing: border-box;
+    height: 45px;
+    min-width: 180px;      // gleiche Breite, Wert anpassen
+    padding: 0 24px;
+    border: 0;
+    margin: 0;
+
+     > span {
+        font-size: 1.25rem;
+        line-height: 1;
+    }
+
+    &:hover {
+        outline: 1px solid rgba(255, 171, 62, 1);
+    }
+
+     &:hover .dialog-btn__border {
+        display: none;
+    }
+}
+
+.dialog-btn__border {
+    position: absolute;
+    inset: -3px;
+    pointer-events: none;
+
+    > img {
+        width: 100%;
+        height: 100%;
+    }
+}
+
 .score {
      background-color: white;
      border-radius: 10px;
@@ -51,14 +109,15 @@ header {
 }
 
 .button--food {
-    border: 3px solid map-get(vars.$colors, exit_btn_food);
     border-radius: 10px;
     background-color: rgba(255, 249, 242, 1);
     box-sizing: border-box;
+    position: relative;
+    padding: 12px 20px;
 
     &:hover {
         background-color:map-get(vars.$colors, exit_btn_food);
-        border-color: map-get(vars.$colors, exit_btn_food);
+        border: none;
         margin: 0;
         box-shadow: none;
 
@@ -69,17 +128,27 @@ header {
         > svg path {
             fill: rgba(255, 249, 242, 1);
         }
+
+
     }
 
-    >span {
+    &:hover .button--food__border {
+            visibility: hidden;
+        }
+
+    > span {
         color: map-get(vars.$colors, exit_btn_food);
         font-family: 'Delius Unicase', sans-serif;
         font-size: 1rem;
         font-weight: 700;
     }
 
-    >svg {
+    > svg {
         width: 22px;
         height: 22px;
+    }
+
+    &__border {
+        position: absolute;
     }
 }

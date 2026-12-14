@@ -6,6 +6,39 @@ body {
     background-color: map-get(vars.$colors, primary_dark);
 }
 
+.exit-dialog {
+  > span {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+  }
+}
+
+#back-to-game-btn {
+  background-color: map-get(vars.$colors, code_main);
+
+   > span {
+      font-size: 1.25rem;
+    }
+
+  &:hover {
+    border: 3px solid rgba(58, 188, 164, 1);
+  }
+}
+
+#quit-game-btn {
+  background-color: transparent;
+  border: 2px solid map-get(vars.$colors, code_main);
+    > span {
+    color: map-get(vars.$colors, code_main);
+    font-size: 1.25rem;
+    }
+
+     &:hover {
+    border: 3px solid rgba(58, 188, 164, 1);
+  }
+}
+
 .score {
     background-color: map.get(vars.$colors, code_bg);
 
@@ -44,6 +77,21 @@ body {
 }
 
 .button--secondary {
-    background-color: map.get(vars.$colors, code_bg);
-  border: 1px solid map-get(vars.$colors, code_main);
+  background-color: rgba(134, 233, 214, 0.14);
+  border: 2px solid map-get(vars.$colors, code_main);
+
+
+  &:hover {
+    background-color: rgba(134, 233, 214, 0.26);
+    border: 3px solid map-get(vars.$colors, code_main);
+    box-shadow: 4px 4px 4px rgba(map-get(vars.$colors, code_main), 0.2);
+    margin: -2px;
+  }
 }
+
+.card.is-matched .card__face--back {
+    outline: 5px solid map-get(vars.$colors, code_main);
+    outline-offset: -5px;
+    box-shadow: 6px 6px 8px rgba(map-get(vars.$colors, code_main), 0.3);
+}
+

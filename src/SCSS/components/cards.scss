@@ -7,8 +7,20 @@
   background-color: transparent;
   border: none;
   padding: 0;
+  position: relative;
 
+    &__outer-border {
+        position: absolute;
+        z-index: 5;
 
+        > img {
+            flex-shrink: 0;
+        }
+
+    &.hidden {
+        visibility: hidden;
+    }
+}
     &__inner {
         position: relative;
         width: 100%;
@@ -26,15 +38,11 @@
 
         &--back {
             transform: rotateY(180deg);
-
+            box-sizing: border-box;
         }
     }
 
-    &.is-matched .card__face--back {
-        border: 5px solid map-get(vars.$colors, code_main);
-        box-shadow: 6px 6px 8px rgba(map-get(vars.$colors, code_main), 0.3);
-        margin: -5px;
-    }
+
     &.is-flipped .card__inner{
         transform: rotateY(180deg);
 

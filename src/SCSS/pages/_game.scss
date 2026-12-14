@@ -34,6 +34,29 @@ main {
   justify-content: flex-start;
 }
 
+.exit-dialog[open] {
+  position: fixed;
+  inset: 0 0 auto auto;
+  z-index: 100;
+  width: 540px;
+  height: 270px;
+  margin: 24px;
+  border: none;
+  @include mixin.flex-center;
+  padding: 40px;
+  gap: 54px;
+
+  > span {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.dialog-buttons {
+  @include mixin.flex-center(row);
+  gap: 24px;
+}
+
 .score {
   @include mixin.flex-center(row);
   gap: 20px;

@@ -4,11 +4,14 @@ const BULLET = "/assets/ul-bullet-default.svg";
 const BULLET_SELECTED = "/assets/ul-bullet-selected.svg";
 const CODE_VIBES_IMG = "/assets/code-vibes-theme.svg";
 const FOOD_THEME_IMG = "/assets/food-theme.svg";
+let bluePoints: string = "0";
+let orangePoints: string = "0";
 
 window.addEventListener("load", init);
 
 function init() {
   findSelectedTheme();
+  setScore();
 }
 
 function findSelectedTheme() {
@@ -16,6 +19,11 @@ function findSelectedTheme() {
   settingsComponent.forEach((component) => {
     addSelectionListeners(component);
   });
+}
+
+function setScore() {
+  bluePoints = String(sessionStorage.setItem("bluePoints", "0"));
+  orangePoints = String(sessionStorage.setItem("orangePoints", "0"));
 }
 
 function addSelectionListeners(component: Element) {

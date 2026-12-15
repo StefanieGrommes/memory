@@ -1,5 +1,6 @@
 @use '../abstract/variables.scss' as vars;
 @use "../abstract/mixins.scss" as mixin;
+@use 'sass:map';
 
 body {
     background-color: white;
@@ -38,7 +39,7 @@ header {
     position: relative;
     box-sizing: border-box;
     height: 45px;
-    min-width: 180px;      // gleiche Breite, Wert anpassen
+    min-width: 180px;
     padding: 0 24px;
     border: 0;
     margin: 0;
@@ -70,9 +71,9 @@ header {
 
 .score {
      background-color: white;
-     border-radius: 10px;
      gap: 40px;
-    padding: 8px 16px;
+    padding: 13px 34px;
+
     &__player {
         gap: 4px;
 
@@ -84,12 +85,38 @@ header {
     }
 }
 
+.game-over {
+    background-color: map-get(vars.$colors, exit_btn_food);
+    gap: 104px;
+}
+
+.score__wrapper {
+    > span {
+        font-family: 'Klee One', sans-serif;
+        font-weight: 600;
+        font-size: 2.625rem;
+        color: white;
+    }
+}
+
 #score-blue {
     color: map-get(vars.$colors, blue_player_food);
 }
 
 #score-orange {
     color: map-get(vars.$colors, orange_player_food);
+}
+
+.game-over-letter {
+    > h1 {
+        font-family: 'Klee One', sans-serif;
+        font-size: 8.125rem;
+        font-weight: 600;
+        color: white;
+        text-shadow: 0 4px 4px rgba(0,0,0, 0.25);
+        margin: 0;
+        padding:0;
+    }
 }
 
 .current-player {
@@ -152,3 +179,45 @@ header {
         position: absolute;
     }
 }
+
+.winner {
+&__text {
+  font-family: 'Klee One', sans-serif;
+  color: rgba(164, 82, 18, 1);
+  font-weight: 600;
+
+        >h1 {
+            font-size: 5rem;
+            margin: 0;
+
+        }
+
+        >h2 {
+            font-size: 2.5rem;
+            margin: 0;
+
+        }
+      }
+
+    &__header {
+        display: none;
+    }
+
+    &__img {
+        background-color: rgba(247, 230, 213, 1);
+        padding: 24px 30px;
+        box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
+    }
+    }
+
+    #back-to-start-btn {
+        background-color: map-get(vars.$colors, exit_btn_food);
+        border-radius: 10px;
+        box-shadow: 3px 3px 5px (rgba(0, 0, 0, 0.2));
+        >span {
+            color:white;
+            font-family: 'Delius Unicase', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        }
+    }

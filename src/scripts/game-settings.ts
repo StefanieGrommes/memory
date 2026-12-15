@@ -4,6 +4,9 @@ const BULLET = "/assets/ul-bullet-default.svg";
 const BULLET_SELECTED = "/assets/ul-bullet-selected.svg";
 const CODE_VIBES_IMG = "/assets/code-vibes-theme.svg";
 const FOOD_THEME_IMG = "/assets/food-theme.svg";
+ const startBtn = document.querySelector(
+    ".button--small",
+  ) as HTMLButtonElement;
 let bluePoints: string = "0";
 let orangePoints: string = "0";
 
@@ -12,6 +15,7 @@ window.addEventListener("load", init);
 function init() {
   findSelectedTheme();
   setScore();
+  redirectToGame(startBtn);
 }
 
 function findSelectedTheme() {
@@ -22,8 +26,8 @@ function findSelectedTheme() {
 }
 
 function setScore() {
-  bluePoints = String(sessionStorage.setItem("bluePoints", "0"));
-  orangePoints = String(sessionStorage.setItem("orangePoints", "0"));
+  sessionStorage.setItem("bluePoints", "0");
+  sessionStorage.setItem("orangePoints", "0");
 }
 
 function addSelectionListeners(component: Element) {
@@ -132,10 +136,6 @@ function allSectionsSelected(): boolean {
 }
 
 function updateStartBtn() {
-  const startBtn = document.querySelector(
-    ".button--small",
-  ) as HTMLButtonElement;
-  redirectToGame(startBtn);
   if (!startBtn) return;
   startBtn.disabled = !allSectionsSelected();
 }

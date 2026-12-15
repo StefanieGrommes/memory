@@ -41,6 +41,8 @@ body {
 
 .score {
     background-color: map.get(vars.$colors, code_bg);
+    border-radius: 10px;
+    padding: 17px 20px;
 
     &__player {
     font-family: "Red Rose", sans-serif;
@@ -62,6 +64,19 @@ body {
     }
   }
 
+}
+
+.game-over {
+    gap: 124px;
+}
+
+.score__wrapper {
+    > span {
+        font-family: 'Red Rose', sans-serif;
+        font-weight: 400;
+        font-size: 1.625rem;
+        color: white;
+    }
 }
 
 .current-player {
@@ -95,3 +110,28 @@ body {
     box-shadow: 6px 6px 8px rgba(map-get(vars.$colors, code_main), 0.3);
 }
 
+#winner-avatar-text {
+  color: map-get(vars.$colors, orange_player_code);
+}
+
+.winner {
+  justify-content: start;
+
+ &__text {
+  font-family: 'Red Rose', sans-serif;
+
+        >h1 {
+            font-weight: 700;
+            font-size: 3.75rem;
+            margin: 0;
+            color: map-get(vars.$colors, orange_player);
+        }
+
+        >h2 {
+            font-weight: 400;
+            font-size: 2.5rem;
+            margin: 0;
+            color: white;
+        }
+      }
+    }

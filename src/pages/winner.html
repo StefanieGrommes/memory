@@ -4,10 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory - Winner</title>
+    <style>
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: slide-in 2s linear; }
+  @keyframes slide-in { from { transform: translateY(-100%); } }
+</style>
+
 </head>
 <body>
     <header class="winner__header"></header>
-   <main class="winner" style="visibility: hidden">
+   <main class="winner">
     <div class="winner__text"><h2>The winner is</h2>
     <h1 id="winner-avatar-text"></h1></div>
     <div class="winner__img"><img src="" alt=""></div>

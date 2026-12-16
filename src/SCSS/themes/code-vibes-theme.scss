@@ -55,6 +55,10 @@ body {
         height: 20px;
     }
 
+    > span {
+      margin-right: 4px;
+    }
+
     &--blue {
       color: map.get(vars.$colors, blue_player_code);
     }
@@ -134,4 +138,22 @@ body {
             color: white;
         }
       }
+    }
+
+    .draw {
+        gap: 64px;
+
+        &__container {
+          padding: 0;
+
+          > h2 {
+            font-family: 'Red Rose', sans-serif;
+          color: white;
+          font-weight: 400;
+          font-size: 2.5rem;
+            margin: 0;
+            padding: 0;
+        }
+      }
+
     }

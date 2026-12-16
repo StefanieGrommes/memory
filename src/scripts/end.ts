@@ -1,6 +1,7 @@
 import "../SCSS/pages/_end.scss";
 import {loadTheme} from "./theme";
 import * as score from "./score"
+import { backToStart } from "./back-to-start";
 
 let myPlayer:string|null = null;
  let orangePoints:number = 0;
@@ -9,6 +10,7 @@ const winnerImg = document.querySelector(".winner__img img") as HTMLImageElement
 const winnerAvatarText = document.getElementById("winner-avatar-text") as HTMLHeadingElement;
 const header = document.querySelector("header") as HTMLHeadElement;
 const main = document.querySelector("main") as HTMLElement;
+const backToStartBtn = document.getElementById("back-to-start-btn") as HTMLButtonElement | null;
 
 if (sessionStorage.getItem("theme") !== "Foods theme") {
   header.innerHTML = `<img src="/assets/confetti.svg" alt="confetti" id="confetti">`;
@@ -22,12 +24,6 @@ async function init() {
   await loadTheme();
   main.style.visibility = "visible";
   backToStart();
-}
-
-function getSessionData() {
- myPlayer = sessionStorage.getItem("myPlayer");
-    orangePoints = Number(sessionStorage.getItem("orangePoints"));
-    bluePoints = Number(sessionStorage.getItem("bluePoints"));
 }
 
 function showWinner() {
@@ -44,17 +40,4 @@ function showWinner() {
     winnerAvatarText.textContent = food ? "Orange Player" : "ORANGE PLAYER";
     winnerAvatarText.style.color = food ? "rgba(164, 82, 18, 1)" : "rgba(245, 142, 57, 1)";
   }
-}
-
-function backToStart() {
-  const backToStartBtn = document.getElementById("back-to-start-btn") as HTMLButtonElement | null;
-  if (!backToStartBtn) return;
-  if (score.currentTheme === "food") {
-    const label = backToStartBtn.querySelector("span");
-    if (label) label.textContent = "HOME";
-  }
-  backToStartBtn.addEventListener("click", () => {
-    sessionStorage.clear();
-    window.location.href = "./game-settings.html";
-  });
 }

@@ -213,11 +213,11 @@ function addDialogButtonBorders() {
   if (score.currentTheme !== "food") return;
   backBtn.insertAdjacentHTML(
     "afterbegin",
-    `<div class="dialog-btn__border"><img src="/assets/food-dialog-back-border.svg" alt=""></div>`,
+    `<div class="dialog-btn__border"><img src="/assets/food-dialog-back-border.svg" alt="border orange"></div>`,
   );
   quitGameBtn.insertAdjacentHTML(
     "afterbegin",
-    `<div class="dialog-btn__border"><img src="/assets/food-exit-btn-border.svg" alt=""></div>`,
+    `<div class="dialog-btn__border"><img src="/assets/food-exit-btn-border.svg" alt="border orange"></div>`,
   );
 }
 

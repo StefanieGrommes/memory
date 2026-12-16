@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory - Game Over</title>
+    <style>
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: slide-in 0.5s linear; }
+  @keyframes slide-in { from { transform: translateY(-100%); } }
+</style>
 </head>
 <body>
     <main class="game-over">

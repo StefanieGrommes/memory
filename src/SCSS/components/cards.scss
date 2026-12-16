@@ -12,9 +12,12 @@
     &__outer-border {
         position: absolute;
         z-index: 5;
+        height: 120px;
+        width: 122px;
 
         > img {
-            flex-shrink: 0;
+            width: 100%;
+            object-fit: fill;
         }
 
     &.hidden {

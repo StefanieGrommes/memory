@@ -4,7 +4,7 @@ import { displayFoodBackButtonBorder } from "./templates";
 /**
  * Configures the back-to-start button and its click behavior.
  */
-export function backToStart() {
+export function backToStart(): void {
   const btn = document.getElementById("back-to-start-btn");
   if (!btn) return;
   if (currentTheme === "food") {
@@ -15,7 +15,7 @@ export function backToStart() {
       displayFoodBackButtonBorder(),
     );
   }
-  btn.addEventListener("click", () => {
+  btn.addEventListener("click", (): void => {
     sessionStorage.clear();
     window.location.href = "./game-settings.html";
   });

@@ -23,7 +23,7 @@ window.addEventListener("load", init);
  *
  * @returns A promise that resolves after initialization completes.
  */
-async function init() {
+async function init(): Promise<void> {
   showWinner();
   score.getSessionData();
   await loadTheme();
@@ -34,26 +34,41 @@ async function init() {
 /**
  * Displays the winning player's image and name.
  */
-function showWinner() {
+function showWinner(): void {
   const food = sessionStorage.getItem("theme") === "Foods theme";
   const blue = Number(sessionStorage.getItem("bluePoints"));
   const orange = Number(sessionStorage.getItem("orangePoints"));
   if (!winnerImg || !winnerAvatarText) return;
-  if (blue > orange) {
-    winnerImg.src = food
-      ? "/assets/food-chess-pawn-blue.svg"
-      : "/assets/code-chess-pawn-blue.svg";
-    winnerAvatarText.textContent = food ? "Blue Player" : "BLUE PLAYER";
-    winnerAvatarText.style.color = food
-      ? "rgba(164, 82, 18, 1))"
-      : "rgba(43, 177, 255, 1)";
-  } else {
-    winnerImg.src = food
-      ? "/assets/food-chess-pawn-orange.svg"
-      : "/assets/code-chess-pawn-orange.svg";
-    winnerAvatarText.textContent = food ? "Orange Player" : "ORANGE PLAYER";
-    winnerAvatarText.style.color = food
-      ? "rgba(164, 82, 18, 1)"
-      : "rgba(245, 142, 57, 1)";
-  }
+  if (blue > orange) showBlueWinner(food);
+  else showOrangeWinner(food);
+}
+
+/**
+ * Displays the blue player as the winner.
+ *
+ * @param food - Whether the food theme is active.
+ */
+function showBlueWinner(food: boolean): void {
+  winnerImg.src = food
+    ? "/assets/food-chess-pawn-blue.svg"
+    : "/assets/code-chess-pawn-blue.svg";
+  winnerAvatarText.textContent = food ? "Blue Player" : "BLUE PLAYER";
+  winnerAvatarText.style.color = food
+    ? "rgba(164, 82, 18, 1)"
+    : "rgba(43, 177, 255, 1)";
+}
+
+/**
+ * Displays the orange player as the winner.
+ *
+ * @param food - Whether the food theme is active.
+ */
+function showOrangeWinner(food: boolean): void {
+  winnerImg.src = food
+    ? "/assets/food-chess-pawn-orange.svg"
+    : "/assets/code-chess-pawn-orange.svg";
+  winnerAvatarText.textContent = food ? "Orange Player" : "ORANGE PLAYER";
+  winnerAvatarText.style.color = food
+    ? "rgba(164, 82, 18, 1)"
+    : "rgba(245, 142, 57, 1)";
 }

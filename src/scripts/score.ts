@@ -12,7 +12,7 @@ export let currentTheme = "code-vibes" as "code-vibes" | "food";
  * @remarks
  * Falls back to an eight-pair board if no pair count is stored.
  */
-export function getSessionData() {
+export function getSessionData(): void {
   bluePoints = Number(sessionStorage.getItem("bluePoints"));
   orangePoints = Number(sessionStorage.getItem("orangePoints"));
   myPlayer = sessionStorage.getItem("myPlayer");
@@ -29,7 +29,7 @@ export function getSessionData() {
  *
  * @param current - Player identifier, either `blue` or `orange`.
  */
-export function setCurrentPlayer(current: string) {
+export function setCurrentPlayer(current: string): void {
   currentPlayer = current;
   sessionStorage.setItem("currentPlayer", current);
 }
@@ -37,7 +37,7 @@ export function setCurrentPlayer(current: string) {
 /**
  * Increases the score of the player who found the matching pair.
  */
-export function calculatePoints() {
+export function calculatePoints(): void {
   let currentPlayer = sessionStorage.getItem("currentPlayer");
   switch (currentPlayer) {
     case "blue":
@@ -54,7 +54,7 @@ export function calculatePoints() {
 /**
  * Updates the score elements displayed in the page header.
  */
-export function changeScoreCount() {
+export function changeScoreCount(): void {
   let orangeScore = sessionStorage.getItem("orangePoints");
   let blueScore = sessionStorage.getItem("bluePoints");
   const scoreOrangeSpan = document.getElementById("score-orange");

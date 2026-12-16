@@ -6,7 +6,7 @@ window.addEventListener("load", init);
 /**
  * Initializes the welcome page.
  */
-function init() {
+function init(): void {
   sessionStorage.clear();
   changeBtnElements();
   redirectToSettings();
@@ -15,15 +15,15 @@ function init() {
 /**
  * Updates the primary button arrow while hovering.
  */
-function changeBtnElements() {
+function changeBtnElements(): void {
   const arrowImg = document.getElementById(
     "arrow-img",
   ) as HTMLImageElement | null;
   if (primaryBtn && arrowImg) {
-    primaryBtn.addEventListener("mouseover", () => {
+    primaryBtn.addEventListener("mouseover", (): void => {
       arrowImg.src = "./assets/arrow-for-btn-hover.svg";
     });
-    primaryBtn.addEventListener("mouseleave", () => {
+    primaryBtn.addEventListener("mouseleave", (): void => {
       arrowImg.src = "./assets/arrow-for-btn.svg";
     });
   }
@@ -32,9 +32,9 @@ function changeBtnElements() {
 /**
  * Redirects the player from the welcome page to the settings page.
  */
-function redirectToSettings() {
+function redirectToSettings(): void {
   if (primaryBtn) {
-    primaryBtn.addEventListener("click", () => {
+    primaryBtn.addEventListener("click", (): void => {
       location.href = "./pages/game-settings.html";
     });
   }

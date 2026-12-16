@@ -5,7 +5,7 @@ import { currentTheme } from "./score";
  *
  * @returns A promise that resolves after the theme stylesheet has loaded.
  */
-export async function loadTheme() {
+export async function loadTheme(): Promise<void> {
   if (currentTheme === "food") {
     await import("../SCSS/themes/food-theme.scss");
   } else {

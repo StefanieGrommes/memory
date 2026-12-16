@@ -11,7 +11,7 @@ window.addEventListener("load", init);
 /**
  * Initializes settings interactions and resets persisted scores.
  */
-function init() {
+function init(): void {
   findSelectedTheme();
   setScore();
   redirectToGame(startBtn);
@@ -20,9 +20,9 @@ function init() {
 /**
  * Registers selection listeners for every settings component.
  */
-function findSelectedTheme() {
+function findSelectedTheme(): void {
   const settingsComponent = document.querySelectorAll(".settings-component");
-  settingsComponent.forEach((component) => {
+  settingsComponent.forEach((component): void => {
     addSelectionListeners(component);
   });
 }
@@ -30,7 +30,7 @@ function findSelectedTheme() {
 /**
  * Resets player scores in session storage.
  */
-function setScore() {
+function setScore(): void {
   sessionStorage.setItem("bluePoints", "0");
   sessionStorage.setItem("orangePoints", "0");
 }
@@ -40,31 +40,62 @@ function setScore() {
  *
  * @param component - Settings component element to configure.
  */
-function addSelectionListeners(component: Element) {
-  component.addEventListener("mouseover", (event) => {
-    const selectedItem = getListItem(event);
-    if (!selectedItem) return;
-    updateThemeImage(selectedItem);
-    if (selectedItem.classList.contains("is-selected")) return;
+function addSelectionListeners(component: Element): void {
+  component.addEventListener("mouseover", (event): void =>
+    previewSelection(event),
+  );
+  component.addEventListener("mouseout", (event): void =>
+    restoreSelection(event, component),
+  );
+  component.addEventListener("click", (event): void =>
+    selectSetting(event, component),
+  );
+}
+
+/**
+ * Temporarily previews the settings item under the pointer.
+ *
+ * @param event - Mouse event.
+ */
+function previewSelection(event: Event): void {
+  const selectedItem = getListItem(event);
+  if (!selectedItem) return;
+  updateThemeImage(selectedItem);
+  if (!selectedItem.classList.contains("is-selected")) {
     setSelected(selectedItem, true);
-  });
-  component.addEventListener("mouseout", (event) => {
-    const selectedItem = getListItem(event);
-    if (!selectedItem) return;
-    restoreThemeImage(component);
-    if (selectedItem.classList.contains("is-selected")) return;
+  }
+}
+
+/**
+ * Restores the visual state after the pointer leaves a setting.
+ *
+ * @param event - Mouse event.
+ * @param component - Settings component being restored.
+ */
+function restoreSelection(event: Event, component: Element): void {
+  const selectedItem = getListItem(event);
+  if (!selectedItem) return;
+  restoreThemeImage(component);
+  if (!selectedItem.classList.contains("is-selected")) {
     setSelected(selectedItem, false);
-  });
-  component.addEventListener("click", (event) => {
-    const selectedItem = getListItem(event);
-    if (!selectedItem) return;
-    changeSelectionWrapper(selectedItem);
-    resetSelection(component);
-    selectedItem.classList.add("is-selected");
-    setSelected(selectedItem, true);
-    updateThemeImage(selectedItem);
-    updateStartBtn();
-  });
+  }
+}
+
+/**
+ * Applies a selected settings item and updates dependent UI state.
+ *
+ * @param event - Click event.
+ * @param component - Settings component containing the item.
+ */
+function selectSetting(event: Event, component: Element): void {
+  const selectedItem = getListItem(event);
+  if (!selectedItem) return;
+  changeSelectionWrapper(selectedItem);
+  resetSelection(component);
+  selectedItem.classList.add("is-selected");
+  setSelected(selectedItem, true);
+  updateThemeImage(selectedItem);
+  updateStartBtn();
 }
 
 /**
@@ -73,7 +104,7 @@ function addSelectionListeners(component: Element) {
  * @param event - Mouse or click event.
  * @returns The matching list item, or `null` if none was found.
  */
-function getListItem(event: Event) {
+function getListItem(event: Event): Element | null {
   if (!(event.target instanceof Element)) return null;
   return event.target.closest(".settings-component__li-item");
 }
@@ -84,7 +115,7 @@ function getListItem(event: Event) {
  * @param selectedItem - List item to update.
  * @param isSelected - Whether the item should appear selected.
  */
-function setSelected(selectedItem: Element, isSelected: boolean) {
+function setSelected(selectedItem: Element, isSelected: boolean): void {
   const img = selectedItem.querySelector("img");
   const yellowSelector = selectedItem.querySelector(".yellow-selector");
   if (!img || !yellowSelector) return;
@@ -104,9 +135,9 @@ function setSelected(selectedItem: Element, isSelected: boolean) {
  *
  * @param gameThemeList - Settings component whose selection should be reset.
  */
-function resetSelection(gameThemeList: Element) {
+function resetSelection(gameThemeList: Element): void {
   const selectedItems = gameThemeList.querySelectorAll(".is-selected");
-  selectedItems.forEach((selectedItem) => {
+  selectedItems.forEach((selectedItem): void => {
     selectedItem.classList.remove("is-selected");
     setSelected(selectedItem, false);
   });
@@ -117,7 +148,7 @@ function resetSelection(gameThemeList: Element) {
  *
  * @param path - URL of the image to display.
  */
-function setRightImg(path: string) {
+function setRightImg(path: string): void {
   const rightColumnImage = document.getElementById(
     "right-column__img",
   ) as HTMLImageElement;
@@ -130,7 +161,7 @@ function setRightImg(path: string) {
  *
  * @param selectedItem - Selected theme list item.
  */
-function updateThemeImage(selectedItem: Element) {
+function updateThemeImage(selectedItem: Element): void {
   if (selectedItem.classList.contains("code-vibes")) {
     setRightImg(CODE_VIBES_IMG);
   }
@@ -144,7 +175,7 @@ function updateThemeImage(selectedItem: Element) {
  *
  * @param component - Settings component to inspect.
  */
-function restoreThemeImage(component: Element) {
+function restoreThemeImage(component: Element): void {
   const clickedItem = component.querySelector(".is-selected");
   if (!clickedItem) return;
   updateThemeImage(clickedItem);
@@ -155,23 +186,39 @@ function restoreThemeImage(component: Element) {
  *
  * @param selectedItem - Selected settings list item.
  */
-function changeSelectionWrapper(selectedItem: Element) {
+function changeSelectionWrapper(selectedItem: Element): void {
   const section = selectedItem.closest(".settings-component") as HTMLElement;
   if (!section) return;
   const content = selectedItem.querySelector("span")?.textContent;
   if (!content || !section) return;
   const key = section.dataset.key;
   document.querySelector(`[data-target="${key}"]`)!.textContent = content;
-  if (key === "board-size") {
+  persistSelection(key, content);
+}
+
+/**
+ * Persists the selected setting under the appropriate session key.
+ *
+ * @param key - Setting section key.
+ * @param content - Selected setting label.
+ */
+function persistSelection(key: string | undefined, content: string): void {
+  if (key === "board-size")
     sessionStorage.setItem("pairCount", String(parseInt(content) / 2));
-  }
-  if (key === "avatar") {
-    sessionStorage.setItem("myPlayer", content.toLowerCase());
-    sessionStorage.setItem("currentPlayer", content.toLowerCase());
-  }
-  if (key === "game-theme") {
+  if (key === "avatar") persistPlayerSelection(content);
+  if (key === "game-theme")
     sessionStorage.setItem("theme", content);
-  }
+}
+
+/**
+ * Persists the selected player and makes it the starting player.
+ *
+ * @param content - Selected player label.
+ */
+function persistPlayerSelection(content: string): void {
+  const player = content.toLowerCase();
+  sessionStorage.setItem("myPlayer", player);
+  sessionStorage.setItem("currentPlayer", player);
 }
 
 /**
@@ -183,14 +230,14 @@ function allSectionsSelected(): boolean {
   const sections = document.querySelectorAll(".settings-component");
   const sectionsArray = Array.from(sections);
   return sectionsArray.every(
-    (section) => section.querySelector(".is-selected") !== null,
+    (section): boolean => section.querySelector(".is-selected") !== null,
   );
 }
 
 /**
  * Enables or disables the start button based on completed selections.
  */
-function updateStartBtn() {
+function updateStartBtn(): void {
   if (!startBtn) return;
   startBtn.disabled = !allSectionsSelected();
 }
@@ -200,9 +247,9 @@ function updateStartBtn() {
  *
  * @param startBtn - Start button element.
  */
-function redirectToGame(startBtn: HTMLButtonElement) {
+function redirectToGame(startBtn: HTMLButtonElement): void {
   if (startBtn) {
-    startBtn.addEventListener("click", () => {
+    startBtn.addEventListener("click", (): void => {
       location.href = "./game.html";
     });
   }

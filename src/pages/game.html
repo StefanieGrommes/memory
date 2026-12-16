@@ -20,8 +20,8 @@
 </head>
 
 <body>
-    <dialog id="exit-dialog" class="exit-dialog">
-        <span>Are you sure you want to quit <br>the game?</span>
+    <dialog id="exit-dialog" class="exit-dialog" aria-labelledby="exit-dialog-title">
+        <span id="exit-dialog-title" role="heading" aria-level="2">Are you sure you want to quit the game?</span>
         <div class="dialog-buttons">
             <button type="button" id="back-to-game-btn" class="button button--secondary button--food"><span>Back to
                     game</span></button>
@@ -31,20 +31,20 @@
 
     </dialog>
     <header>
-        <div class="score">
-            <div class="score__player score__player--blue"><img src="/assets/blue-player-frame.svg"
-                    alt="blue player text"> <span> Blue </span> <span id="score-blue"></span> </div>
-            <div class="score__player score__player--orange"><img src="/assets/orange-player-frame.svg"
-                    alt="orange player text"> <span>Orange </span><span id="score-orange"></span> </div>
+        <div class="score" role="group" aria-label="Score">
+            <div class="score__player score__player--blue" role="group" aria-label="Blue score" aria-live="polite" aria-atomic="true"><img src="/assets/blue-player-frame.svg"
+                    alt=""> <span> Blue </span> <span id="score-blue"></span> </div>
+            <div class="score__player score__player--orange" role="group" aria-label="Orange score" aria-live="polite" aria-atomic="true"><img src="/assets/orange-player-frame.svg"
+                    alt=""> <span>Orange </span><span id="score-orange"></span> </div>
         </div>
         <div class="current-player">Current player: <img src="/assets/blue-player-frame.svg"
-                alt="color of current player"></div>
-        <button class="button button--secondary" id="exit-btn"><img src="/assets/exit-btn-img.svg"
-                alt="back door"><span>Exit game</span></button>
+                alt="Current player's marker"></div>
+        <button type="button" class="button button--secondary" id="exit-btn"><img src="/assets/exit-btn-img.svg"
+                alt=""><span>Exit game</span></button>
     </header>
     <main>
 
-        <section id="field" class="field">
+        <section id="field" class="field" aria-label="Memory game board">
 
         </section>
     </main>

@@ -28,75 +28,74 @@
         </header>
         <main>
             <div class="left-column-settings">
-                <section class="settings-component" data-key="game-theme">
+                <section class="settings-component" data-key="game-theme" aria-labelledby="game-theme-label">
                     <div class="settings-component__header">
                         <div class="settings-component_img-wrapper"><img src="/assets/game-theme.svg"
-                                alt="color palette">
+                                alt="">
                         </div>
-                        <span class="settings-component__headline">Game themes</span>
+                        <span id="game-theme-label" class="settings-component__headline">Game themes</span>
                     </div>
-                    <ul>
-                        <li class="settings-component__li-item code-vibes">
-                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
-                            </div>
+                    <ul aria-labelledby="game-theme-label">
+                        <li><button type="button" class="settings-component__li-item code-vibes">
+                            <img class="default-bullet" src="/assets/ul-bullet-default.svg" alt="">
                             <span>Code vibes</span>
-                            <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
-                        </li>
+                            <span class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></span>
+                        </button></li>
 
-                        <li class="settings-component__li-item food-vibes">
-                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
-                            </div><span>Foods theme</span>
-                            <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
-                        </li>
+                        <li><button type="button" class="settings-component__li-item food-vibes">
+                            <img class="default-bullet" src="/assets/ul-bullet-default.svg" alt="">
+                            <span>Foods theme</span>
+                            <span class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></span>
+                        </button></li>
                     </ul>
                 </section>
 
 
-                <section class="settings-component" data-key="avatar">
+                <section class="settings-component" data-key="avatar" aria-labelledby="avatar-label">
                     <div class="settings-component__header">
                         <div class="settings-component_img-wrapper"><img src="/assets/avatar.svg" alt="">
                         </div>
-                        <div class="settings-component__headline">Choose player</div>
+                        <div id="avatar-label" class="settings-component__headline">Choose player</div>
 
                     </div>
-                    <ul>
-                        <li class="settings-component__li-item">
-                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
-                            </div><span>Blue</span>
-                            <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
-                        </li>
-                        <li class="settings-component__li-item">
-                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
-                            </div><span>Orange</span>
-                            <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
-                        </li>
+                    <ul aria-labelledby="avatar-label">
+                        <li><button type="button" class="settings-component__li-item" aria-label="Blue player">
+                            <img class="default-bullet" src="/assets/ul-bullet-default.svg" alt="">
+                            <span>Blue</span>
+                            <span class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></span>
+                        </button></li>
+                        <li><button type="button" class="settings-component__li-item" aria-label="Orange player">
+                            <img class="default-bullet" src="/assets/ul-bullet-default.svg" alt="">
+                            <span>Orange</span>
+                            <span class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></span>
+                        </button></li>
 
                     </ul>
                 </section>
 
-                <section class="settings-component" data-key="board-size">
+                <section class="settings-component" data-key="board-size" aria-labelledby="board-size-label">
                     <div class="settings-component__header">
                         <div class="settings-component_img-wrapper"><img src="/assets/board-size.svg" alt="">
                         </div>
-                        <div class="settings-component__headline">Board size</div>
+                        <div id="board-size-label" class="settings-component__headline">Board size</div>
 
                     </div>
-                    <ul>
-                        <li class="settings-component__li-item">
-                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
-                            </div><span>16 cards</span>
-                            <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
-                        </li>
-                        <li class="settings-component__li-item">
-                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
-                            </div><span>24 cards</span>
-                            <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
-                        </li>
-                        <li class="settings-component__li-item">
-                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
-                            </div><span>36 cards</span>
-                            <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
-                        </li>
+                    <ul aria-labelledby="board-size-label">
+                        <li><button type="button" class="settings-component__li-item" aria-label="16 cards">
+                            <img class="default-bullet" src="/assets/ul-bullet-default.svg" alt="">
+                            <span>16 cards</span>
+                            <span class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></span>
+                        </button></li>
+                        <li><button type="button" class="settings-component__li-item" aria-label="24 cards">
+                            <img class="default-bullet" src="/assets/ul-bullet-default.svg" alt="">
+                            <span>24 cards</span>
+                            <span class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></span>
+                        </button></li>
+                        <li><button type="button" class="settings-component__li-item" aria-label="36 cards">
+                            <img class="default-bullet" src="/assets/ul-bullet-default.svg" alt="">
+                            <span>36 cards</span>
+                            <span class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></span>
+                        </button></li>
                     </ul>
                 </section>
 
@@ -104,15 +103,15 @@
 
             <div class="right-column-settings">
                 <div class="right-column-settings__img-wrapper"><img id="right-column__img"
-                        src="/assets/code-vibes-theme.svg" alt="code vibes"></div>
+                        src="/assets/code-vibes-theme.svg" alt=""></div>
                 <div class="selected-settings-wrapper">
-                    <div class="selected-settings-wrapper__game-theme" data-target="game-theme">Game theme</div>
-                    <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
-                    <div class="selected-settings-wrapper__avatar" data-target="avatar">Player</div>
-                    <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
-                    <div class="selected-settings-wrapper__board-size" data-target="board-size">Board size</div>
-                    <button class="button button--small" disabled><img class="button--small__img"
-                            src="/assets/small-btn-icon.svg" alt="play img">Start</button>
+                    <div class="selected-settings-wrapper__game-theme" data-target="game-theme" aria-live="polite">Game theme</div>
+                    <div class="seperator"><img src="/assets/yellow-slash.png" alt=""></div>
+                    <div class="selected-settings-wrapper__avatar" data-target="avatar" aria-live="polite">Player</div>
+                    <div class="seperator"><img src="/assets/yellow-slash.png" alt=""></div>
+                    <div class="selected-settings-wrapper__board-size" data-target="board-size" aria-live="polite">Board size</div>
+                    <button type="button" class="button button--small" disabled><img class="button--small__img"
+                            src="/assets/small-btn-icon.svg" alt="">Start</button>
                 </div>
             </div>
         </main>

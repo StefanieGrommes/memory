@@ -3,10 +3,10 @@
  *
  * @returns HTML markup for the two player scores.
  */
-export function displayFoodScore() {
-  return `<div class="score">
- <div class="score__player score__player--orange"><img src="/assets/header-food-chess-pawn-orange.svg" alt="orange chess pawn"> <span id="score-orange"></span></div>
- <div class="score__player score__player--blue"><img src="/assets/header-food-chess-pawn-blue.svg" alt="blue chess pawn"> <span id="score-blue"></span></div>
+export function displayFoodScore(): string {
+  return `<div class="score" role="group" aria-label="Score">
+ <div class="score__player score__player--orange" role="group" aria-label="Orange score" aria-live="polite" aria-atomic="true"><img src="/assets/header-food-chess-pawn-orange.svg" alt=""> <span id="score-orange"></span></div>
+ <div class="score__player score__player--blue" role="group" aria-label="Blue score" aria-live="polite" aria-atomic="true"><img src="/assets/header-food-chess-pawn-blue.svg" alt=""> <span id="score-blue"></span></div>
  </div>`;
 }
 
@@ -15,12 +15,12 @@ export function displayFoodScore() {
  *
  * @returns HTML markup for the food theme header.
  */
-export function displayFoodHeader() {
+export function displayFoodHeader(): string {
   return `${displayFoodScore()}
-  <div class="current-player">Current player: <div class="current-player__img-wrapper"><img src="/assets/header-food-chess-pawn-white.svg" alt="color of current player"></div></div>
-        <button class="button button--secondary button--food" id="exit-btn">
-        <div class="button--food__border"><img src="/assets/food-exit-btn-border.svg" alt="food btn border"></div>
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="current-player">Current player: <div class="current-player__img-wrapper"><img src="/assets/header-food-chess-pawn-white.svg" alt="Current player's marker"></div></div>
+        <button type="button" class="button button--secondary button--food" id="exit-btn">
+        <span class="button--food__border"><img src="/assets/food-exit-btn-border.svg" alt=""></span>
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <mask id="mask0_42380_3843" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="22" height="22">
 <rect width="22" height="22" fill="#D9D9D9"/>
 </mask>
@@ -42,17 +42,17 @@ export function displayFoodHeader() {
 export function displayCard(
   img: string,
   theme: "code-vibes" | "food",
-) {
+): string {
   const border =
     theme === "food"
-      ? `<div class="card__outer-border hidden"><img src="/assets/food-match-card-border.svg" alt="orange border"></div>`
+      ? `<span class="card__outer-border hidden"><img src="/assets/food-match-card-border.svg" alt=""></span>`
       : "";
 
-  return `<button type="button" class="card">${border}
-    <div class="card__inner">
-      <div class="card__face"><img src="/assets/card-front-${theme}.svg" alt="card-front-face"></div>
-      <div class="card__face card__face--back"><img src="${img}" alt="card-back-face"></div>
-    </div>
+  return `<button type="button" class="card" aria-label="Memory card">${border}
+    <span class="card__inner">
+      <span class="card__face"><img src="/assets/card-front-${theme}.svg" alt=""></span>
+      <span class="card__face card__face--back"><img src="${img}" alt=""></span>
+    </span>
   </button>`;
 }
 
@@ -61,8 +61,8 @@ export function displayCard(
  *
  * @returns HTML markup for the dialog back button border.
  */
-export function displayDialogBackBorder() {
-  return `<div class="dialog-btn__border"><img src="/assets/food-dialog-back-border.svg" alt="border orange"></div>`;
+export function displayDialogBackBorder(): string {
+  return `<span class="dialog-btn__border"><img src="/assets/food-dialog-back-border.svg" alt=""></span>`;
 }
 
 /**
@@ -70,8 +70,8 @@ export function displayDialogBackBorder() {
  *
  * @returns HTML markup for the dialog exit button border.
  */
-export function displayDialogExitBorder() {
-  return `<div class="dialog-btn__border"><img src="/assets/food-exit-btn-border.svg" alt="border orange"></div>`;
+export function displayDialogExitBorder(): string {
+  return `<span class="dialog-btn__border"><img src="/assets/food-exit-btn-border.svg" alt=""></span>`;
 }
 
 /**
@@ -79,7 +79,7 @@ export function displayDialogExitBorder() {
  *
  * @returns HTML markup for the back button border.
  */
-export function displayFoodBackButtonBorder() {
+export function displayFoodBackButtonBorder(): string {
   return `<img src="/assets/food-dialog-back-border.svg" alt="">`;
 }
 
@@ -93,15 +93,15 @@ export function displayFoodBackButtonBorder() {
 export function displayCodeFinalScore(
   bluePoints: number,
   orangePoints: number,
-) {
-  return `<span>Final score</span>
-  <div class="score">
-    <div class="score__player score__player--blue">
-      <img src="/assets/blue-player-frame.svg" alt="blue player">
+): string {
+  return `<span role="heading" aria-level="2">Final score</span>
+  <div class="score" role="group" aria-label="Player scores">
+    <div class="score__player score__player--blue" role="group" aria-label="Blue score">
+      <img src="/assets/blue-player-frame.svg" alt="">
       <span>Blue</span><span>${bluePoints}</span>
     </div>
-    <div class="score__player score__player--orange">
-      <img src="/assets/orange-player-frame.svg" alt="orange player">
+    <div class="score__player score__player--orange" role="group" aria-label="Orange score">
+      <img src="/assets/orange-player-frame.svg" alt="">
       <span>Orange</span><span>${orangePoints}</span>
     </div>
   </div>`;
@@ -113,11 +113,13 @@ export function displayCodeFinalScore(
  * @param theme - Selected game theme.
  * @returns HTML markup for the game-over letter.
  */
-export function displayGameOverLetter(theme: "code-vibes" | "food") {
+export function displayGameOverLetter(
+  theme: "code-vibes" | "food",
+): string {
   return theme === "food"
-    ? `<h1>GAME OVER</h1>`
-    : `<img src="/assets/game-over-letter-green.svg" alt="game over letter" class="game-over-letter--green">
-    <img src="/assets/game-over-letter-white.svg" alt="game over letter shadow" class="game-over-letter--white">`;
+    ? `<h1 aria-hidden="true">GAME OVER</h1>`
+    : `<img src="/assets/game-over-letter-green.svg" alt="" class="game-over-letter--green">
+    <img src="/assets/game-over-letter-white.svg" alt="" class="game-over-letter--white">`;
 }
 
 /**
@@ -126,7 +128,7 @@ export function displayGameOverLetter(theme: "code-vibes" | "food") {
  * @param theme - Selected game theme.
  * @returns HTML markup for the draw letter.
  */
-export function displayDrawLetter(theme: "code-vibes" | "food") {
+export function displayDrawLetter(theme: "code-vibes" | "food"): string {
   return theme === "code-vibes"
     ? `<img src="/assets/draw-letter-green.svg" alt="draw">`
     : `<h1>DRAW</h1>`;
@@ -137,6 +139,6 @@ export function displayDrawLetter(theme: "code-vibes" | "food") {
  *
  * @returns HTML markup for the confetti image.
  */
-export function displayConfetti() {
-  return `<img src="/assets/confetti.svg" alt="confetti" id="confetti">`;
+export function displayConfetti(): string {
+  return `<img src="/assets/confetti.svg" alt="" id="confetti">`;
 }

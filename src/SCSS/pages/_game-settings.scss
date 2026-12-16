@@ -72,6 +72,13 @@ main {
     @include mixin.flex-center(row);
     gap: 12px;
     font-weight: 400;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
 
     &.is-selected {
       font-weight: 700;

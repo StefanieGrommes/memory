@@ -15,7 +15,7 @@ window.addEventListener("load", init);
  *
  * @returns A promise that resolves after initialization completes.
  */
-async function init() {
+async function init(): Promise<void> {
   getSessionData();
   await loadTheme();
   renderImages();
@@ -25,7 +25,7 @@ async function init() {
 /**
  * Renders the draw message and theme-specific scale icon.
  */
-function renderImages() {
+function renderImages(): void {
   if (!drawContainer) return;
   if (!homeBtnText) return;
   if (currentTheme === "code-vibes") {

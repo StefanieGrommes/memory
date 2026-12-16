@@ -10,7 +10,7 @@ window.addEventListener("load", init);
  *
  * @returns A promise that resolves after initialization completes.
  */
-async function init() {
+async function init(): Promise<void> {
   getSessionData();
   await loadTheme();
   generateGameOverLetter();
@@ -22,10 +22,10 @@ async function init() {
 /**
  * Redirects to the draw or winner page after showing the game-over result.
  */
-function redirectToWin() {
+function redirectToWin(): void {
   const blue = Number(sessionStorage.getItem("bluePoints"));
   const orange = Number(sessionStorage.getItem("orangePoints"));
-  setTimeout(() => {
+  setTimeout((): void => {
     window.location.href = blue === orange ? "./draw.html" : "./winner.html";
   }, 3000);
 }
@@ -33,7 +33,7 @@ function redirectToWin() {
 /**
  * Renders the game-over letter for the selected theme.
  */
-function generateGameOverLetter() {
+function generateGameOverLetter(): void {
   const letterWrapper = document.querySelector(
     ".game-over-letter",
   ) as HTMLElement | null;

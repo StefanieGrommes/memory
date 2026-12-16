@@ -30,14 +30,14 @@
 </head>
 
 <body>
-  <header class="winner__header"></header>
+  <header class="winner__header" aria-hidden="true"></header>
   <main class="winner">
     <div class="winner__text">
-      <h2>The winner is</h2>
+      <h2 role="presentation">The winner is</h2>
       <h1 id="winner-avatar-text"></h1>
     </div>
     <div class="winner__img"><img src="" alt=""></div>
-    <button class="button button--secondary draw__btn" id="back-to-start-btn"><span>Back to start</span></button>
+    <button type="button" class="button button--secondary draw__btn" id="back-to-start-btn"><span>Back to start</span></button>
   </main>
   <script type="module" src="../scripts/end.ts"></script>
 </body>

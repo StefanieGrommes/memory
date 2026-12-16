@@ -3,12 +3,18 @@ import "./SCSS/main.scss";
 const primaryBtn = document.querySelector(".button--primary");
 window.addEventListener("load", init);
 
+/**
+ * Initializes the welcome page.
+ */
 function init() {
   sessionStorage.clear();
   changeBtnElements();
   redirectToSettings();
 }
 
+/**
+ * Updates the primary button arrow while hovering.
+ */
 function changeBtnElements() {
   const arrowImg = document.getElementById(
     "arrow-img",
@@ -23,6 +29,9 @@ function changeBtnElements() {
   }
 }
 
+/**
+ * Redirects the player from the welcome page to the settings page.
+ */
 function redirectToSettings() {
   if (primaryBtn) {
     primaryBtn.addEventListener("click", () => {

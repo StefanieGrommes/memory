@@ -5,6 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory - Settings</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/controller-for-btn.svg">
+    <link rel="stylesheet" href="../SCSS/pages/_game-settings.scss">
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -16,16 +28,17 @@
         </header>
         <main>
             <div class="left-column-settings">
-                    <section class="settings-component" data-key="game-theme">
-                        <div class="settings-component__header">
-                            <div class="settings-component_img-wrapper"><img src="/assets/game-theme.svg"
-                                    alt="color palette">
-                            </div>
-                            <span class="settings-component__headline">Game themes</span>
+                <section class="settings-component" data-key="game-theme">
+                    <div class="settings-component__header">
+                        <div class="settings-component_img-wrapper"><img src="/assets/game-theme.svg"
+                                alt="color palette">
                         </div>
-                        <ul>
+                        <span class="settings-component__headline">Game themes</span>
+                    </div>
+                    <ul>
                         <li class="settings-component__li-item code-vibes">
-                             <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet"></div>
+                            <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
+                            </div>
                             <span>Code vibes</span>
                             <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
                         </li>
@@ -35,18 +48,18 @@
                             </div><span>Foods theme</span>
                             <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
                         </li>
-                        </ul>
-                    </section>
+                    </ul>
+                </section>
 
 
-                    <section class="settings-component" data-key="avatar">
-                        <div class="settings-component__header">
-                            <div class="settings-component_img-wrapper"><img src="/assets/avatar.svg" alt="">
-                            </div>
-                            <div class="settings-component__headline">Choose player</div>
-
+                <section class="settings-component" data-key="avatar">
+                    <div class="settings-component__header">
+                        <div class="settings-component_img-wrapper"><img src="/assets/avatar.svg" alt="">
                         </div>
-                        <ul>
+                        <div class="settings-component__headline">Choose player</div>
+
+                    </div>
+                    <ul>
                         <li class="settings-component__li-item">
                             <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
                             </div><span>Blue</span>
@@ -58,17 +71,17 @@
                             <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
                         </li>
 
-                        </ul>
-                    </section>
+                    </ul>
+                </section>
 
-                    <section class="settings-component" data-key="board-size">
-                        <div class="settings-component__header">
-                            <div class="settings-component_img-wrapper"><img src="/assets/board-size.svg" alt="">
-                            </div>
-                            <div class="settings-component__headline">Board size</div>
-
+                <section class="settings-component" data-key="board-size">
+                    <div class="settings-component__header">
+                        <div class="settings-component_img-wrapper"><img src="/assets/board-size.svg" alt="">
                         </div>
-                        <ul>
+                        <div class="settings-component__headline">Board size</div>
+
+                    </div>
+                    <ul>
                         <li class="settings-component__li-item">
                             <div class="default-bullet"><img src="/assets/ul-bullet-default.svg" alt="default bullet">
                             </div><span>16 cards</span>
@@ -84,20 +97,22 @@
                             </div><span>36 cards</span>
                             <div class="yellow-selector hidden"><img src="/assets/yellow-selector.svg" alt=""></div>
                         </li>
-                        </ul>
-                    </section>
+                    </ul>
+                </section>
 
             </div>
 
             <div class="right-column-settings">
-                <div class="right-column-settings__img-wrapper"><img id="right-column__img" src="/assets/code-vibes-theme.svg" alt="code vibes"></div>
+                <div class="right-column-settings__img-wrapper"><img id="right-column__img"
+                        src="/assets/code-vibes-theme.svg" alt="code vibes"></div>
                 <div class="selected-settings-wrapper">
                     <div class="selected-settings-wrapper__game-theme" data-target="game-theme">Game theme</div>
                     <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
                     <div class="selected-settings-wrapper__avatar" data-target="avatar">Player</div>
                     <div class="seperator"><img src="/assets/yellow-slash.png" alt="yellow line"></div>
                     <div class="selected-settings-wrapper__board-size" data-target="board-size">Board size</div>
-                    <button class="button button--small" disabled><img class="button--small__img" src="/assets/small-btn-icon.svg" alt="play img">Start</button>
+                    <button class="button button--small" disabled><img class="button--small__img"
+                            src="/assets/small-btn-icon.svg" alt="play img">Start</button>
                 </div>
             </div>
         </main>

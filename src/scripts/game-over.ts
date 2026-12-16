@@ -1,10 +1,15 @@
 import { loadTheme } from "./theme";
 import { getSessionData, changeScoreCount, currentTheme } from "./score";
 import { generateFinalScore } from "./final-score";
-import '../SCSS/pages/_game-over.scss';
+import { displayGameOverLetter } from "./templates";
 
 window.addEventListener("load", init);
 
+/**
+ * Initializes the game-over page and loads the final game state.
+ *
+ * @returns A promise that resolves after initialization completes.
+ */
 async function init() {
   getSessionData();
   await loadTheme();
@@ -14,6 +19,9 @@ async function init() {
   redirectToWin();
 }
 
+/**
+ * Redirects to the draw or winner page after showing the game-over result.
+ */
 function redirectToWin() {
   const blue = Number(sessionStorage.getItem("bluePoints"));
   const orange = Number(sessionStorage.getItem("orangePoints"));
@@ -22,13 +30,14 @@ function redirectToWin() {
   }, 3000);
 }
 
+/**
+ * Renders the game-over letter for the selected theme.
+ */
 function generateGameOverLetter() {
-  const letterWrapper = document.querySelector(".game-over-letter") as HTMLElement;
+  const letterWrapper = document.querySelector(
+    ".game-over-letter",
+  ) as HTMLElement | null;
+  if (!letterWrapper) return;
   letterWrapper.innerHTML = "";
-  if (currentTheme === "food") {
-    letterWrapper.innerHTML += `<h1>GAME OVER</h1>`
-  } else {
-  letterWrapper.innerHTML += `<img src="/assets/game-over-letter-green.svg" alt="game over letter" class="game-over-letter--green">
-    <img src="/assets/game-over-letter-white.svg" alt="game over letter shadow" class="game-over-letter--white">`
-}
+  letterWrapper.innerHTML = displayGameOverLetter(currentTheme);
 }

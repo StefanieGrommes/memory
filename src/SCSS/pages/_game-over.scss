@@ -1,41 +1,38 @@
-@use '../base/styles';
-@use '../base/typography';
-@use '../layout/layout';
-@use '../abstract/variables.scss' as vars;
-@use '../abstract/mixins.scss' as mixin;
-@use 'sass:map';
-
+@use "../base/styles";
+@use "../base/typography";
+@use "../abstract/variables.scss" as vars;
+@use "../abstract/mixins.scss" as mixin;
+@use "sass:map";
 
 body {
-    @include mixin.flex-center;
+  @include mixin.flex-center;
 }
- .game-over {
-    width: 100%;
-    margin: 0;
+.game-over {
+  width: 100%;
+  margin: 0;
 }
 
 .game-over-letter {
-    @include mixin.flex-center;
-    position: relative;
+  @include mixin.flex-center;
+  position: relative;
 
-    &--green {
-        z-index: 100;
-    }
+  &--green {
+    z-index: 100;
+  }
 
-    &--white {
-        position: absolute;
-        left: 10px;
-        top: 6px;
-    }
+  &--white {
+    position: absolute;
+    left: 10px;
+    top: 6px;
+  }
 }
 
 .score__wrapper {
-    @include mixin.flex-center;
-    gap: 24px;
+  @include mixin.flex-center;
+  gap: 24px;
 }
 
 .score {
-    @include mixin.flex-center(row);
-    gap: 32px;
-
+  @include mixin.flex-center(row);
+  gap: 32px;
 }

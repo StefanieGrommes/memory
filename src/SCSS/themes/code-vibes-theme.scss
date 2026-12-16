@@ -1,58 +1,58 @@
-@use '../abstract/variables.scss' as vars;
+@use "../abstract/variables.scss" as vars;
 @use "../abstract/mixins.scss" as mixin;
-@use 'sass:map';
+@use "sass:map";
 
 body {
-    background-color: map-get(vars.$colors, primary_dark);
+  background-color: map.get(vars.$colors, primary_dark);
 }
 
 .exit-dialog {
   > span {
-    font-family: 'Orbitron', sans-serif;
+    font-family: "Orbitron", sans-serif;
     font-weight: 700;
     font-size: 1.75rem;
   }
 }
 
 #back-to-game-btn {
-  background-color: map-get(vars.$colors, code_main);
+  background-color: map.get(vars.$colors, code_main);
 
-   > span {
-      font-size: 1.25rem;
-    }
-
-  &:hover {
-    border: 3px solid rgba(58, 188, 164, 1);
+  > span {
+    font-size: 1.25rem;
   }
 }
 
 #quit-game-btn {
   background-color: transparent;
-  border: 2px solid map-get(vars.$colors, code_main);
-    > span {
-    color: map-get(vars.$colors, code_main);
+  border: 2px solid map.get(vars.$colors, code_main);
+  > span {
+    color: map.get(vars.$colors, code_main);
     font-size: 1.25rem;
-    }
-
-     &:hover {
-    border: 3px solid rgba(58, 188, 164, 1);
   }
 }
 
 .score {
-    background-color: map.get(vars.$colors, code_bg);
-    border-radius: 10px;
-    padding: 17px 20px;
+  background-color: map.get(vars.$colors, code_bg);
+  border-radius: 10px;
+  padding: 17px 20px;
 
-    &__player {
+  &__player {
     font-family: "Red Rose", sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     gap: 5px;
 
+    &--blue {
+      width: 120px;
+    }
+
+    &--orange {
+      width: 140px;
+    }
+
     > img {
-        width: 24px;
-        height: 20px;
+      width: 24px;
+      height: 20px;
     }
 
     > span {
@@ -67,20 +67,25 @@ body {
       color: map.get(vars.$colors, orange_player_code);
     }
   }
+}
 
+#score-blue,
+#score-orange {
+  display: inline-block;
+  width: 2ch;
 }
 
 .game-over {
-    gap: 124px;
+  gap: 124px;
 }
 
 .score__wrapper {
-    > span {
-        font-family: 'Red Rose', sans-serif;
-        font-weight: 400;
-        font-size: 1.625rem;
-        color: white;
-    }
+  > span {
+    font-family: "Red Rose", sans-serif;
+    font-weight: 400;
+    font-size: 1.625rem;
+    color: white;
+  }
 }
 
 .current-player {
@@ -97,63 +102,61 @@ body {
 
 .button--secondary {
   background-color: rgba(134, 233, 214, 0.14);
-  border: 2px solid map-get(vars.$colors, code_main);
-
+  border: 2px solid map.get(vars.$colors, code_main);
 
   &:hover {
     background-color: rgba(134, 233, 214, 0.26);
-    border: 3px solid map-get(vars.$colors, code_main);
-    box-shadow: 4px 4px 4px rgba(map-get(vars.$colors, code_main), 0.2);
-    margin: -2px;
+    outline: 3px solid map.get(vars.$colors, code_main);
+    outline-offset: -3px;
+    box-shadow: 4px 4px 4px rgba(map.get(vars.$colors, code_main), 0.2);
   }
 }
 
 .card.is-matched .card__face--back {
-    outline: 5px solid map-get(vars.$colors, code_main);
-    outline-offset: -5px;
-    box-shadow: 6px 6px 8px rgba(map-get(vars.$colors, code_main), 0.3);
+  outline: 5px solid map.get(vars.$colors, code_main);
+  outline-offset: -5px;
+  box-shadow: 6px 6px 8px rgba(map.get(vars.$colors, code_main), 0.3);
 }
 
 #winner-avatar-text {
-  color: map-get(vars.$colors, orange_player_code);
+  color: map.get(vars.$colors, orange_player_code);
 }
 
 .winner {
   justify-content: start;
 
- &__text {
-  font-family: 'Red Rose', sans-serif;
+  &__text {
+    font-family: "Red Rose", sans-serif;
 
-        >h1 {
-            font-weight: 700;
-            font-size: 3.75rem;
-            margin: 0;
-            color: map-get(vars.$colors, orange_player);
-        }
-
-        >h2 {
-            font-weight: 400;
-            font-size: 2.5rem;
-            margin: 0;
-            color: white;
-        }
-      }
+    > h1 {
+      font-weight: 700;
+      font-size: 3.75rem;
+      margin: 0;
+      color: map.get(vars.$colors, orange_player);
     }
 
-    .draw {
-        gap: 64px;
-
-        &__container {
-          padding: 0;
-
-          > h2 {
-            font-family: 'Red Rose', sans-serif;
-          color: white;
-          font-weight: 400;
-          font-size: 2.5rem;
-            margin: 0;
-            padding: 0;
-        }
-      }
-
+    > h2 {
+      font-weight: 400;
+      font-size: 2.5rem;
+      margin: 0;
+      color: white;
     }
+  }
+}
+
+.draw {
+  gap: 64px;
+
+  &__container {
+    padding: 0;
+
+    > h2 {
+      font-family: "Red Rose", sans-serif;
+      color: white;
+      font-weight: 400;
+      font-size: 2.5rem;
+      margin: 0;
+      padding: 0;
+    }
+  }
+}

@@ -1,26 +1,24 @@
-@use '../base/styles';
-@use '../base/typography';
-@use '../components/buttons';
-@use '../layout/layout';
-@use '../abstract/variables.scss' as vars;
-@use '../abstract/mixins.scss' as mixin;
-@use 'sass:map';
+@use "../base/styles";
+@use "../base/typography";
+@use "../components/buttons";
+@use "../abstract/variables.scss" as vars;
+@use "../abstract/mixins.scss" as mixin;
+@use "sass:map";
 
 body {
-    @include mixin.flex-center;
+  @include mixin.flex-center;
 }
 
 header {
-    width: 100%;
-    display:flex;
-    justify-content: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .winner {
-    gap: 64px;
-    &__text {
-        text-align: center;
-        gap: 8px;
-
-    }
+  gap: 64px;
+  &__text {
+    text-align: center;
+    gap: 8px;
+  }
 }

@@ -2,7 +2,6 @@
 @use "../base/typography";
 @use "../components/buttons";
 @use "../components/cards";
-@use "../layout/layout";
 @use "../abstract/variables.scss" as vars;
 @use "../abstract/mixins.scss" as mixin;
 @use "sass:map";
@@ -60,14 +59,15 @@ main {
   @include mixin.flex-center(row);
   gap: 20px;
   padding: 16px 20px;
-    &__player {
-      @include mixin.flex-center(row);
-}
+
+  &__player {
+    @include mixin.flex-center(row);
+  }
 }
 
 .current-player {
   @include mixin.flex-center(row);
-    color: white;
+  color: white;
 }
 
 .field {
@@ -75,4 +75,3 @@ main {
   flex-wrap: wrap;
   gap: 16px;
 }
-

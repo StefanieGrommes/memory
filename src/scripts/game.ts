@@ -1,7 +1,11 @@
-import "../SCSS/pages/_game.scss";
-import {loadTheme} from "./theme";
-import * as score from "./score"
+import { loadTheme } from "./theme";
+import * as score from "./score";
 import { generateHeader } from "./header";
+import {
+  displayCard,
+  displayDialogBackBorder,
+  displayDialogExitBorder,
+} from "./templates";
 
 const cardsImg: Record<"code-vibes" | "food", string[]> = {
   "code-vibes": [
@@ -48,15 +52,25 @@ const cardsImg: Record<"code-vibes" | "food", string[]> = {
 const fieldRef = document.getElementById("field");
 const main = document.querySelector("main");
 const dialog = document.getElementById("exit-dialog") as HTMLDialogElement;
-const backBtn = document.getElementById("back-to-game-btn") as HTMLButtonElement;
-const quitGameBtn = document.getElementById("quit-game-btn") as HTMLButtonElement;
+const backBtn = document.getElementById(
+  "back-to-game-btn",
+) as HTMLButtonElement;
+const quitGameBtn = document.getElementById(
+  "quit-game-btn",
+) as HTMLButtonElement;
 let currentPlayerImg: HTMLImageElement | null = null;
 let currentPlayerImgWrapper: HTMLElement | null = null;
 let isLocked: boolean = false;
 let openCards: HTMLButtonElement[] = [];
-window.addEventListener("load", init);
 let matchedPairs: number = 0;
 
+window.addEventListener("load", init);
+
+/**
+ * Initializes the game board, theme, cards, and controls.
+ *
+ * @returns A promise that resolves after initialization completes.
+ */
 async function init() {
   score.getSessionData();
   await loadTheme();
@@ -70,22 +84,26 @@ async function init() {
     ".current-player__img-wrapper",
   );
   if (score.currentTheme === "food" && currentPlayerImgWrapper) {
-  currentPlayerImgWrapper.style.backgroundColor =
-    score.currentPlayer === "orange"
-      ? "rgba(234, 105, 0, 1)"
-      : "rgba(9, 127, 197, 1)";
-}
+    currentPlayerImgWrapper.style.backgroundColor =
+      score.currentPlayer === "orange"
+        ? "rgba(234, 105, 0, 1)"
+        : "rgba(9, 127, 197, 1)";
+  }
   score.changeScoreCount();
   shuffleCards();
   flipCard();
   showExitDialog();
 }
 
-
+/**
+ * Generates the memory card grid for the current pair count.
+ *
+ * @param pairCount - Number of matching card pairs to generate.
+ */
 function generateCards(pairCount: number) {
   if (!fieldRef) return;
-  const images = cardsImg[score.currentTheme].slice(0, pairCount); //mache ein neues Array, das von index 0 bis inkl. index paircount-1  geht
-  const deck = [...images, ...images]; // alle karten 2 mal nehmen
+  const images = cardsImg[score.currentTheme].slice(0, pairCount);
+  const deck = [...images, ...images];
   if (pairCount > 8) {
     if (!fieldRef) return;
     fieldRef.style.gap = "6px";
@@ -94,30 +112,26 @@ function generateCards(pairCount: number) {
     main.style.width = "644px";
   }
   fieldRef.innerHTML = "";
-  const borderHtml =
-  score.currentTheme === "food"
-    ? `<div class="card__outer-border hidden"><img src="/assets/food-match-card-border.svg" alt="orange border"></div>`
-    : "";
   for (const img of deck) {
-    fieldRef.innerHTML += `<button type="button" class="card">${borderHtml}
-    <div class="card__inner">
-        <div class="card__face"><img src="/assets/card-front-${score.currentTheme}.svg" alt="card-front-face"></div>
-        <div class="card__face card__face--back"><img src="${img}" alt="card-back-face"></div>
-    </div>
-    </button>`;
+    fieldRef.innerHTML += displayCard(img, score.currentTheme);
   }
 }
 
-
+/**
+ * Randomly shuffles the cards in the game field.
+ */
 function shuffleCards() {
   if (!fieldRef) return;
-  const cards = Array.from(fieldRef.children); //array aus den Kindelementen von #field
+  const cards = Array.from(fieldRef.children);
   while (cards.length) {
-    const newIndex = Math.floor(Math.random() * cards.length); // für die länge des cards arrays: neuer index generieren
-    fieldRef.appendChild(cards.splice(newIndex, 1)[0]); // neues Child machen, an der stelle new index eine karte entfernen und beim [0] zurückgeben
+    const newIndex = Math.floor(Math.random() * cards.length);
+    fieldRef.appendChild(cards.splice(newIndex, 1)[0]);
   }
 }
 
+/**
+ * Registers the card click listener and tracks flipped cards.
+ */
 function flipCard() {
   if (!fieldRef) return;
   fieldRef.addEventListener("click", (turn) => {
@@ -132,29 +146,38 @@ function flipCard() {
   });
 }
 
+/**
+ * Gets the image source of a flipped card.
+ *
+ * @param currentFlippedcard - Card element to inspect.
+ * @returns The card-back image source, or `undefined` if none is found.
+ */
 function getSrc(currentFlippedcard: HTMLElement) {
   return currentFlippedcard.querySelector<HTMLImageElement>(
     ".card__face--back img",
   )?.src;
 }
 
+/**
+ * Checks whether the two currently open cards match.
+ */
 function checkMatches() {
   const first = openCards[0];
   const second = openCards[1];
   openCards = [];
   if (getSrc(first) === getSrc(second)) {
-  first.classList.add("is-matched");
-  second.classList.add("is-matched");
-  if (score.currentTheme === "food") {
-    first.querySelector(".card__outer-border")?.classList.remove("hidden");
-    second.querySelector(".card__outer-border")?.classList.remove("hidden");
+    first.classList.add("is-matched");
+    second.classList.add("is-matched");
+    if (score.currentTheme === "food") {
+      first.querySelector(".card__outer-border")?.classList.remove("hidden");
+      second.querySelector(".card__outer-border")?.classList.remove("hidden");
+    }
+    matchedPairs++;
+    score.calculatePoints();
+    score.changeScoreCount();
+    if (matchedPairs == score.pairCount) redirectToGameOver();
+    return;
   }
-  matchedPairs++;
-  score.calculatePoints();
-  score.changeScoreCount();
-  if (matchedPairs == score.pairCount) redirectToGameOver();
-  return;
-}
   isLocked = true;
   setTimeout(() => {
     first.classList.remove("is-flipped");
@@ -166,6 +189,9 @@ function checkMatches() {
   }, 2500);
 }
 
+/**
+ * Changes the active player and updates its visual indicator.
+ */
 function changePlayer() {
   if (!currentPlayerImg) return;
   const food = score.currentTheme === "food";
@@ -180,7 +206,7 @@ function changePlayer() {
       }
       break;
     case "orange":
-       score.setCurrentPlayer("blue");
+      score.setCurrentPlayer("blue");
       if (food) {
         currentPlayerImgWrapper!.style.backgroundColor = "rgba(9, 127, 197, 1)";
       } else {
@@ -190,37 +216,47 @@ function changePlayer() {
   }
 }
 
-
+/**
+ * Redirects to the game-over page after a short delay.
+ */
 function redirectToGameOver() {
   setTimeout(() => {
-   window.location.href = "./game-over.html";
-   }, 2000);
-
+    window.location.href = "./game-over.html";
+  }, 2000);
 }
 
+/**
+ * Opens and closes the exit dialog and enables its quit action.
+ */
 function showExitDialog() {
   const exitBtn = document.getElementById("exit-btn") as HTMLButtonElement;
   if (exitBtn) {
     exitBtn.addEventListener("click", () => dialog.showModal());
-}
+  }
   if (backBtn) {
     backBtn.addEventListener("click", () => dialog.close());
-}
-enableExitGame();
+  }
+  enableExitGame();
 }
 
+/**
+ * Adds decorative borders to the exit dialog buttons for the food theme.
+ */
 function addDialogButtonBorders() {
   if (score.currentTheme !== "food") return;
   backBtn.insertAdjacentHTML(
     "afterbegin",
-    `<div class="dialog-btn__border"><img src="/assets/food-dialog-back-border.svg" alt="border orange"></div>`,
+    displayDialogBackBorder(),
   );
   quitGameBtn.insertAdjacentHTML(
     "afterbegin",
-    `<div class="dialog-btn__border"><img src="/assets/food-exit-btn-border.svg" alt="border orange"></div>`,
+    displayDialogExitBorder(),
   );
 }
 
+/**
+ * Adds the quit-game behavior to the exit dialog button.
+ */
 function enableExitGame() {
   if (quitGameBtn) {
     quitGameBtn.addEventListener("click", () => {

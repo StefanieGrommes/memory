@@ -1,26 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memory - Game Over</title>
-    <style>
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: slide-in 0.5s linear; }
-  @keyframes slide-in { from { transform: translateY(-100%); } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory - Game Over</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/controller-for-btn.svg">
+  <link rel="stylesheet" href="../SCSS/pages/_game-over.scss">
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+      animation: none;
+    }
+
+    ::view-transition-new(root) {
+      animation: slide-in 0.5s linear;
+    }
+
+    @keyframes slide-in {
+      from {
+        transform: translateY(-100%);
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <main class="game-over">
+  <main class="game-over">
     <div class="game-over-letter"></div>
     <div class="score__wrapper">
-        <span>Final score</span>
-        <div class="score">
+      <span>Final score</span>
+      <div class="score">
 
-        </div>
-        </div>
-        </main>
-        <script type="module" src="../scripts/game-over.ts"></script>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../scripts/game-over.ts"></script>
 </body>
+
 </html>

@@ -1,5 +1,10 @@
 import { currentTheme } from "./score";
 
+/**
+ * Dynamically loads the stylesheet for the selected game theme.
+ *
+ * @returns A promise that resolves after the theme stylesheet has loaded.
+ */
 export async function loadTheme() {
   if (currentTheme === "food") {
     await import("../SCSS/themes/food-theme.scss");

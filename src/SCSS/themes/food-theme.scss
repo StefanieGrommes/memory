@@ -1,274 +1,274 @@
-@use '../abstract/variables.scss' as vars;
+@use "../abstract/variables.scss" as vars;
 @use "../abstract/mixins.scss" as mixin;
-@use 'sass:map';
+@use "sass:map";
 
 body {
-    background-color: white;
+  background-color: white;
 }
 
 header {
-    background-color: map-get(vars.$colors, food_bg);
-    padding: 24px;
+  background-color: map.get(vars.$colors, food_bg);
+  padding: 24px;
 }
 
 .exit-dialog {
-    border-radius: 20px;
+  border-radius: 20px;
 
-    > span {
-        font-family:'Klee One', sans-serif;
-        font-weight: 600;
-        font-size: 1.75rem;
-        color: rgba(164, 82, 18, 1);
-    }
+  > span {
+    font-family: "Klee One", sans-serif;
+    font-weight: 600;
+    font-size: 1.75rem;
+    color: rgba(164, 82, 18, 1);
+  }
 }
 
 #back-to-game-btn {
-    background-color: rgba(255, 171, 62, 1);
+  background-color: rgba(255, 171, 62, 1);
 
-    > span {
-        color: white;
-    }
+  > span {
+    color: white;
+  }
 
-    &:hover {
-        background-color: map-get(vars.$colors, exit_btn_food);
-    }
+  &:hover {
+    background-color: map.get(vars.$colors, exit_btn_food);
+  }
 }
 
 #back-to-game-btn,
 #quit-game-btn {
-    position: relative;
-    box-sizing: border-box;
-    height: 45px;
-    min-width: 180px;
-    padding: 0 24px;
-    border: 0;
-    margin: 0;
+  position: relative;
+  box-sizing: border-box;
+  height: 45px;
+  min-width: 180px;
+  padding: 0 24px;
+  border: 0;
+  margin: 0;
 
-     > span {
-        font-size: 1.25rem;
-        line-height: 1;
-    }
+  > span {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
 
-    &:hover {
-        outline: 1px solid rgba(255, 171, 62, 1);
-    }
+  &:hover {
+    outline: none;
+    box-shadow: 0 0 0 3px map.get(vars.$colors, exit_btn_food);
+  }
 
-     &:hover .dialog-btn__border {
-        display: none;
-    }
+  &:hover .dialog-btn__border {
+    display: none;
+  }
 }
 
 .dialog-btn__border {
-    position: absolute;
-    inset: -3px;
-    pointer-events: none;
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
 
-    > img {
-        width: 100%;
-        height: 100%;
-    }
+  > img {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .score {
-     background-color: white;
-     gap: 40px;
-    padding: 13px 34px;
+  background-color: white;
+  gap: 40px;
+  padding: 13px 34px;
 
-    &__player {
-        gap: 4px;
+  &__player {
+    gap: 4px;
 
-        > span {
-        font-family: 'Delius Unicase', sans-serif;
-        font-size: 1.875rem;
-        font-weight: 700;
-        }
+    > span {
+      font-family: "Delius Unicase", sans-serif;
+      font-size: 1.875rem;
+      font-weight: 700;
     }
+  }
 }
 
 .game-over {
-    background-color: map-get(vars.$colors, exit_btn_food);
-    gap: 104px;
+  background-color: map.get(vars.$colors, exit_btn_food);
+  gap: 104px;
 }
 
 .score__wrapper {
-    > span {
-        font-family: 'Klee One', sans-serif;
-        font-weight: 600;
-        font-size: 2.625rem;
-        color: white;
-    }
+  > span {
+    font-family: "Klee One", sans-serif;
+    font-weight: 600;
+    font-size: 2.625rem;
+    color: white;
+  }
 }
 
 #score-blue {
-    color: map-get(vars.$colors, blue_player_food);
+  color: map.get(vars.$colors, blue_player_food);
 }
 
 #score-orange {
-    color: map-get(vars.$colors, orange_player_food);
+  color: map.get(vars.$colors, orange_player_food);
+}
+
+#score-blue,
+#score-orange {
+  display: inline-block;
+  width: 1ch;
 }
 
 .game-over-letter {
-    > h1 {
-        font-family: 'Klee One', sans-serif;
-        font-size: 8.125rem;
-        font-weight: 600;
-        color: white;
-        text-shadow: 0 4px 4px rgba(0,0,0, 0.25);
-        margin: 0;
-        padding:0;
-    }
+  > h1 {
+    font-family: "Klee One", sans-serif;
+    font-size: 8.125rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    margin: 0;
+    padding: 0;
+  }
 }
 
 .current-player {
-    font-family: 'Klee One', sans-serif;
-    font-size: 2rem;
-    font-weight: 600;
-    color: rgba(164, 82, 18, 1);
-    gap: 18px;
+  font-family: "Klee One", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgba(164, 82, 18, 1);
+  gap: 18px;
 
-    &__img-wrapper {
-        @include mixin.flex-center(row);
-        background-color: map-get(vars.$colors, blue_player_food);
-        border-radius: 8px;
-        width: 41px;
-        height: 40px;
-    }
+  &__img-wrapper {
+    @include mixin.flex-center(row);
+    background-color: map.get(vars.$colors, blue_player_food);
+    border-radius: 8px;
+    width: 41px;
+    height: 40px;
+  }
 }
 
 .button--food {
-    border-radius: 10px;
-    background-color: rgba(255, 249, 242, 1);
-    box-sizing: border-box;
-    position: relative;
-    padding: 12px 20px;
+  border-radius: 10px;
+  background-color: rgba(255, 249, 242, 1);
+  box-sizing: border-box;
+  position: relative;
+  padding: 12px 20px;
 
-    &:hover {
-        background-color:map-get(vars.$colors, exit_btn_food);
-        border: none;
-        margin: 0;
-        box-shadow: none;
-
-        > span {
-            color:  rgba(255, 249, 242, 1);
-        }
-
-        > svg path {
-            fill: rgba(255, 249, 242, 1);
-        }
-
-
-    }
-
-    &:hover .button--food__border {
-            visibility: hidden;
-        }
+  &:hover {
+    background-color: map.get(vars.$colors, exit_btn_food);
+    border: none;
+    margin: 0;
+    box-shadow: none;
 
     > span {
-        color: map-get(vars.$colors, exit_btn_food);
-        font-family: 'Delius Unicase', sans-serif;
-        font-size: 1rem;
-        font-weight: 700;
+      color: rgba(255, 249, 242, 1);
     }
 
-    > svg {
-        width: 22px;
-        height: 22px;
+    > svg path {
+      fill: rgba(255, 249, 242, 1);
     }
+  }
 
-    &__border {
-        position: absolute;
-    }
+  &:hover .button--food__border {
+    visibility: hidden;
+  }
+
+  > span {
+    color: map.get(vars.$colors, exit_btn_food);
+    font-family: "Delius Unicase", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  > svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &__border {
+    position: absolute;
+  }
 }
 
 .winner {
-&__text {
-  font-family: 'Klee One', sans-serif;
-  color: rgba(164, 82, 18, 1);
+  &__text {
+    font-family: "Klee One", sans-serif;
+    color: rgba(164, 82, 18, 1);
+    font-weight: 600;
+
+    > h1 {
+      font-size: 5rem;
+      margin: 0;
+    }
+
+    > h2 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+  }
+
+  &__header {
+    display: none;
+  }
+
+  &__img {
+    background-color: rgba(247, 230, 213, 1);
+    padding: 24px 30px;
+    box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
+  }
+}
+
+#back-to-start-btn {
+  position: relative;
+  background-color: map.get(vars.$colors, exit_btn_food);
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 3px 3px 5px (rgba(0, 0, 0, 0.2));
+
+  > span {
+    color: white;
+    font-family: "Delius Unicase", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  > img {
+    z-index: 100;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &:hover {
+    background-color: rgba(255, 171, 62, 1);
+  }
+}
+
+.draw {
+  font-family: "Klee One", sans-serif;
+  color: map.get(vars.$colors, exit_btn_food);
   font-weight: 600;
+  gap: 8px;
 
-        >h1 {
-            font-size: 5rem;
-            margin: 0;
-
-        }
-
-        >h2 {
-            font-size: 2.5rem;
-            margin: 0;
-
-        }
-      }
-
-    &__header {
-        display: none;
+  &__container {
+    > h1 {
+      font-size: 8rem;
+      margin: 0;
+      padding: 0;
     }
 
-    &__img {
-        background-color: rgba(247, 230, 213, 1);
-        padding: 24px 30px;
-        box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
+    > h2 {
+      font-size: 2.5rem;
+      margin: 0;
+      padding: 0;
     }
-    }
+  }
 
-    #back-to-start-btn {
-        position: relative;
-        background-color: map-get(vars.$colors, exit_btn_food);
-        padding: 12px 20px;
-        border-radius: 10px;
-        box-shadow: 3px 3px 5px (rgba(0, 0, 0, 0.2));
+  &__img {
+    background-color: rgba(247, 230, 213, 1);
+    box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
+    padding: 24px 30px;
+  }
 
-        > span {
-            color:white;
-            font-family: 'Delius Unicase', sans-serif;
-        font-size: 1rem;
-        font-weight: 700;
-        }
-
-        > img {
-            z-index: 100;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        &:hover {
-            background-color: rgba(255, 171, 62, 1);
-        }
-    }
-
-    .draw {
-        font-family: 'Klee One', sans-serif;
-        color: map-get(vars.$colors, exit_btn_food);
-        font-weight: 600;
-        gap: 8px;
-
-
-
-        &__container {
-
-            > h1 {
-                font-size: 8rem;
-                margin: 0;
-                padding: 0;
-            }
-
-            > h2 {
-            font-size: 2.5rem;
-            margin: 0;
-            padding: 0;
-        }
-        }
-
-        &__img {
-            background-color: rgba(247, 230, 213, 1);
-            box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
-            padding: 24px 30px;
-        }
-
-        &__btn {
-            margin-top: 56px;
-        }
-    }
+  &__btn {
+    margin-top: 56px;
+  }
+}

@@ -3,9 +3,9 @@
 @use "../abstract/variables.scss" as vars;
 
 .button {
-  gap: 20px;
+  gap: 1.25rem;
   border: unset;
-  padding: 24px;
+  padding: 1.5rem;
   cursor: pointer;
   transition: transform 0.25s ease-in-out;
   @include mixin.flex-center(row);
@@ -25,7 +25,7 @@
   }
 
   &--primary {
-    margin-top: 85px;
+    margin-top: 5.3125rem;
     background-color: map.get(vars.$colors, secondary_btn);
     color: map.get(vars.$colors, primary_dark);
 
@@ -43,8 +43,8 @@
   }
 
   &--secondary {
-    gap: 10px;
-    padding: 16px 24px;
+    gap: 0.625rem;
+    padding: 1rem 1.5rem;
     margin-top: 0;
     transition: background-color 0.2s ease-in-out;
 
@@ -55,8 +55,8 @@
     }
 
     > img {
-      width: 30px;
-      height: 30px;
+      width: 1.875rem;
+      height: 1.875rem;
     }
   }
 
@@ -64,9 +64,9 @@
     background-color: map.get(vars.$colors, secondary_btn);
     color: map.get(vars.$colors, primary_dark);
     font-family: "Red Rose", sans-serif;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 700;
-    padding: 14px 20px;
+    padding: 0.875rem 1.25rem;
 
     &:disabled {
       background-color: map.get(vars.$colors, disabled_btn);

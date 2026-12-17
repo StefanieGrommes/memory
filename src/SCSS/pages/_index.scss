@@ -20,7 +20,7 @@ body {
   line-height: 1;
 
   &__title {
-    font-size: 140px;
+    font-size: 8.75rem;
     margin: 0;
   }
 
@@ -35,8 +35,8 @@ body {
 .bg-image-wrapper {
   position: absolute;
   bottom: 0;
-  left: -88px;
-  width: 414px;
+  left: -5.5rem;
+  width: 25.875rem;
   aspect-ratio: 414/363;
 
   > img {

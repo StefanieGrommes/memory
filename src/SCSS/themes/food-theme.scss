@@ -8,11 +8,11 @@ body {
 
 header {
   background-color: map.get(vars.$colors, food_bg);
-  padding: 24px;
+  padding: 1.5rem;
 }
 
 .exit-dialog {
-  border-radius: 20px;
+  border-radius: 1.25rem;
 
   > span {
     font-family: "Klee One", sans-serif;
@@ -37,20 +37,20 @@ header {
 #back-to-game-btn,
 #quit-game-btn {
   position: relative;
-  height: 45px;
-  min-width: 180px;
-  padding: 0 24px;
+  height: 2.8125rem;
+  min-width: 11.25rem;
+  padding: 0 1.5rem;
   border: 0;
   margin: 0;
 
   > span {
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 5vw, 1.25rem);
     line-height: 1;
   }
 
   &:hover {
     outline: none;
-    box-shadow: 0 0 0 3px map.get(vars.$colors, exit_btn_food);
+    box-shadow: 0 0 0 0.1875rem map.get(vars.$colors, exit_btn_food);
   }
 
   &:hover .dialog-btn__border {
@@ -60,7 +60,7 @@ header {
 
 .dialog-btn__border {
   position: absolute;
-  inset: -3px;
+  inset: -0.1875rem;
   pointer-events: none;
 
   > img {
@@ -71,11 +71,11 @@ header {
 
 .score {
   background-color: white;
-  gap: 40px;
-  padding: 13px 34px;
+  gap: 2.5rem;
+  padding: 0.8125rem 2.125rem;
 
   &__player {
-    gap: 4px;
+    gap: 0.25rem;
 
     > span {
       font-family: "Delius Unicase", sans-serif;
@@ -90,14 +90,14 @@ header {
 }
 
 .game-over {
-  gap: 104px;
+  gap: 6.5rem;
 }
 
 .score__wrapper {
   > span {
     font-family: "Klee One", sans-serif;
     font-weight: 600;
-    font-size: 2.625rem;
+    font-size: clamp(1rem, 5vw, 2.625rem);
     color: white;
   }
 }
@@ -119,10 +119,10 @@ header {
 .game-over-letter {
   > h1 {
     font-family: "Klee One", sans-serif;
-    font-size: 8.125rem;
+    font-size: clamp(2rem, 12vw, 8.125rem);
     font-weight: 600;
     color: white;
-    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    text-shadow: 0 0.25rem 0.25rem rgba(0, 0, 0, 0.25);
     margin: 0;
     padding: 0;
   }
@@ -133,25 +133,25 @@ header {
   font-size: 2rem;
   font-weight: 600;
   color: rgba(164, 82, 18, 1);
-  gap: 18px;
+  gap: 1.125rem;
 
   &__img-wrapper {
     @include mixin.flex-center(row);
     background-color: map.get(vars.$colors, blue_player_food);
-    border-radius: 8px;
-    width: 41px;
-    height: 40px;
-    padding: 4px 8px;
+    border-radius: 0.5rem;
+    width: 2.5625rem;
+    height: 2.5rem;
+    padding: 0.25rem 0.5rem;
     box-sizing: border-box;
     flex-shrink: 0;
   }
 }
 
 .button--food {
-  border-radius: 10px;
+  border-radius: 0.625rem;
   background-color: rgba(255, 249, 242, 1);
   position: relative;
-  padding: 12px 20px;
+  padding: 0.75rem 1.25rem;
 
   &:hover {
     background-color: map.get(vars.$colors, exit_btn_food);
@@ -180,13 +180,13 @@ header {
   }
 
   > svg {
-    width: 22px;
-    height: 22px;
+    width: 1.375rem;
+    height: 1.375rem;
   }
 
   &__border {
     position: absolute;
-    inset: -2px -4px;
+    inset: -0.125rem -0.25rem;
     pointer-events: none;
 
     > img {
@@ -210,17 +210,17 @@ header {
 
   &__img {
     background-color: rgba(247, 230, 213, 1);
-    padding: 24px 30px;
-    box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
+    padding: 1.5rem 1.875rem;
+    box-shadow: 0.1875rem 0.1875rem 0.375rem (rgba(0, 0, 0, 0.25));
   }
 }
 
 #back-to-start-btn {
   position: relative;
   background-color: map.get(vars.$colors, exit_btn_food);
-  padding: 12px 20px;
-  border-radius: 10px;
-  box-shadow: 3px 3px 5px (rgba(0, 0, 0, 0.2));
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.625rem;
+  box-shadow: 0.1875rem 0.1875rem 0.3125rem (rgba(0, 0, 0, 0.2));
 
   > span {
     color: white;
@@ -248,12 +248,12 @@ header {
   font-family: "Klee One", sans-serif;
   color: map.get(vars.$colors, exit_btn_food);
   font-weight: 600;
-  gap: 8px;
+  gap: 0.5rem;
 
   &__img {
     background-color: rgba(247, 230, 213, 1);
-    box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
-    padding: 24px 30px;
+    box-shadow: 0.1875rem 0.1875rem 0.375rem (rgba(0, 0, 0, 0.25));
+    padding: 1.5rem 1.875rem;
   }
 
   &__btn {

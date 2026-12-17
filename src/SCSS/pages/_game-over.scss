@@ -16,24 +16,37 @@ body {
 .game-over-letter {
   @include mixin.flex-center;
   position: relative;
+  width: min(100%, 62.375rem);
 
   &--green {
     z-index: 100;
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   &--white {
     position: absolute;
-    left: 10px;
-    top: 6px;
+    left: 1%;
+    top: 4.35%;
+    width: 98.4%;
+    height: auto;
   }
 }
 
 .score__wrapper {
   @include mixin.flex-center;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 .score {
   @include mixin.flex-center(row);
-  gap: 32px;
+  gap: 2rem;
+}
+
+@include mixin.respond(2xs, xs) {
+  .game-over {
+    justify-content: start;
+    padding: 2rem 1rem;
+  }
 }

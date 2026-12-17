@@ -6,16 +6,16 @@
 
 body {
   display: grid;
-  grid-template-rows: 102px 1fr;
+  grid-template-rows: 6.375rem 1fr;
   grid-template-areas: "header" "main";
-  padding: 40px 110px;
+  padding: 2.5rem 6.875rem;
 }
 
 header {
   grid-area: header;
   width: 100%;
-  width: 1220px;
-  height: 102px;
+  width: 76.25rem;
+  height: 6.375rem;
   box-sizing: border-box;
   @include mixin.flex-center(row);
   justify-content: space-between;
@@ -23,9 +23,9 @@ header {
 
 main {
   grid-area: main;
-  width: 750px;
-  height: 750px;
-  margin-top: 54px;
+  width: 46.875rem;
+  height: 46.875rem;
+  margin-top: 3.375rem;
   justify-self: center;
   justify-content: flex-start;
 }
@@ -34,13 +34,13 @@ main {
   position: fixed;
   inset: 0 0 auto auto;
   z-index: 100;
-  width: 540px;
-  height: 270px;
-  margin: 24px;
+  width: 33.75rem;
+  height: 16.875rem;
+  margin: 1.5rem;
   border: none;
   @include mixin.flex-center;
-  padding: 40px;
-  gap: 54px;
+  padding: 2.5rem;
+  gap: 3.375rem;
 
   > span {
     width: 100%;
@@ -50,13 +50,13 @@ main {
 
 .dialog-buttons {
   @include mixin.flex-center(row);
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 .score {
   @include mixin.flex-center(row);
-  gap: 20px;
-  padding: 16px 20px;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
 
   &__player {
     @include mixin.flex-center(row);
@@ -70,6 +70,7 @@ main {
 
 .field {
   @include mixin.flex-center(row);
+  width: 100%;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 1rem;
 }

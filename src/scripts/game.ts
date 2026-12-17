@@ -135,11 +135,11 @@ function generateCards(pairCount: number): void {
 function configureGameField(pairCount: number, field: HTMLElement): boolean {
   field.classList.toggle("field--six-columns", pairCount > 8);
   if (pairCount > 8) {
-    field.style.gap = "6px";
+    field.style.gap = "0.375rem";
     return true;
   }
   if (!main) return false;
-  main.style.width = "644px";
+  main.style.width = "40.25rem";
   return true;
 }
 

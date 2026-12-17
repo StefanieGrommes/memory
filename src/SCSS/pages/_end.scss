@@ -16,7 +16,6 @@ header {
 }
 
 .winner {
-  justify-content: start;
   gap: clamp(1.5rem, 10vw, 4rem);
 
   &__img img {
@@ -26,7 +25,7 @@ header {
 
   &__text {
     text-align: center;
-    gap: 8px;
+    gap: 0.5rem;
 
     > h2 {
   text-align: center;
@@ -48,15 +47,21 @@ header {
 /*--------------------->MEDIA QUERIES-----------------------------*/
 
 @include mixin.respond(zero, lg) {
-header {
-  display: none;
+  header {
+    display: none;
+  }
+
+  .winner {
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+  }
 }
 
-.winner {
-  padding-left: clamp(1rem, 3vw, 2.5rem);
-  padding-right: clamp(1rem, 3vw, 2.5rem);
-  padding-top: clamp(2rem, 8vw, 7rem);
-}
+@include mixin.respond(zero, md) {
+  .winner {
+    justify-content: flex-start;
+    padding-top: clamp(2rem, 8vw, 7rem);
+  }
 }
 
 

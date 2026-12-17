@@ -23,7 +23,7 @@ main {
 }
 
 .card {
-  height: 100px;
+  height: 6.25rem;
   aspect-ratio: 1/1;
   background-color: transparent;
   border: none;

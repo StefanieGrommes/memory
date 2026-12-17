@@ -18,8 +18,8 @@ main {
   justify-content: space-between;
   align-content: space-between;
   width: 100%;
-  max-width: 1100px;
-  height: 539px;
+  max-width: 68.75rem;
+  height: 33.6875rem;
 }
 
 .left-column-settings {
@@ -27,7 +27,7 @@ main {
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
-  gap: 54px;
+  gap: 3.375rem;
 
   ul {
     @include mixin.flex-center;
@@ -38,18 +38,18 @@ main {
 
 .settings {
   width: 100%;
-  max-width: 1100px;
+  max-width: 68.75rem;
   margin-inline: auto;
-  padding-top: clamp(24px, 10vh, 118px);
+  padding-top: 7.375rem;
 
   > header {
     @include mixin.flex-center;
     align-items: start;
-    margin-bottom: 62px;
+    margin-bottom: clamp(1.5rem, 3vw, 3.875rem);
   }
 
   &__headline {
-    font-size: 3.375rem;
+    font-size: clamp(2.25rem, 3vw, 3.375rem);
     font-family: "Red Rose", sans-serif;
     font-weight: 700;
     @include mixin.zero-padding;
@@ -63,13 +63,13 @@ main {
 .settings-component {
   ul {
     list-style: none;
-    gap: 10px;
-    margin-top: 16px;
+    gap: 0.625rem;
+    margin-top: 1rem;
   }
 
   &__li-item {
     @include mixin.flex-center(row);
-    gap: 12px;
+    gap: 0.75rem;
     font-weight: 400;
     border: 0;
     padding: 0;
@@ -86,7 +86,7 @@ main {
 
   &__header {
     display: flex;
-    gap: 8px;
+    gap: 0.5rem;
   }
 
   &__headline {
@@ -119,15 +119,15 @@ main {
   @include mixin.flex-center(row);
 
   &__game-theme {
-    width: 120px;
+    width: 7.5rem;
   }
 
   &__avatar {
-    width: 68px;
+    width: 4.25rem;
   }
 
   &__board-size {
-    width: 100px;
+    width: 6.25rem;
   }
 }
 
@@ -141,10 +141,22 @@ main {
 
 /*--------------------->MEDIA QUERIES-----------------------------*/
 
+@include mixin.respond(xl, 4xl) {
+  .settings {
+    padding-top: clamp(3.25rem, 7vh, 5.75rem);
+  }
+}
+
+@include mixin.respond(sm, xl) {
+  .settings {
+    padding-top: clamp(2.625rem, 7vh, 3.25rem);
+  }
+}
+
 @include mixin.respond(zero, xl) {
   .settings {
-    padding-left: clamp(8px, 1.5vw, 24px);
-    padding-right: clamp(8px, 1.5vw, 24px);
+    padding-left: clamp(0.5rem, 1.5vw, 1.5rem);
+    padding-right: clamp(0.5rem, 1.5vw, 1.5rem);
   }
 }
 
@@ -159,7 +171,7 @@ main {
 
   .left-column-settings {
     height: auto;
-    gap: 1rem;
+    gap: clamp(0.5rem, 3vw, 1rem);
   }
 
   .right-column-settings {
@@ -173,7 +185,7 @@ main {
 
   .right-column-settings__img-wrapper {
     width: 100%;
-    max-width: 460px;
+    max-width: 28.75rem;
   }
 
   .selected-settings-wrapper {
@@ -188,6 +200,10 @@ main {
 }
 
 @include mixin.respond(zero, sm) {
+  .settings {
+    padding-top: clamp(0.75rem, 3vh, 2.625rem);
+  }
+
   .right-column-settings__img-wrapper {
     display: none;
   }
@@ -216,9 +232,17 @@ main {
   .button--small {
     padding: 0.5rem 0.75rem;
   }
+
+  .settings-component__headline {
+    font-size: 1.25rem;
+  }
+
+  .settings-component__li-item {
+    font-size: 1rem;
+  }
 }
 
-@media screen and (max-width: 520px) {
+@media screen and (max-width: 32.5rem) {
   .selected-settings-wrapper {
     position: relative;
     width: fit-content;
@@ -240,8 +264,8 @@ main {
   }
 
   .right-column-settings__img-wrapper {
-    padding-left: clamp(8px, 1.5vw, 24px);
-    padding-right: clamp(8px, 1.5vw, 24px);
+    padding-left: clamp(0.5rem, 1.5vw, 1.5rem);
+    padding-right: clamp(0.5rem, 1.5vw, 1.5rem);
     box-sizing: border-box;
   }
 }

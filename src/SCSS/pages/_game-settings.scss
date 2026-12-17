@@ -40,7 +40,6 @@ main {
   width: 100%;
   max-width: 1100px;
   margin-inline: auto;
-  box-sizing: border-box;
   padding-top: clamp(24px, 10vh, 118px);
 
   > header {
@@ -103,11 +102,19 @@ main {
   height: 100%;
 }
 
+#right-column__img {
+  object-fit: fill;
+  width: 100%;
+}
+
 .selected-settings-wrapper {
-  width: 600px;
+  width: clamp(32rem, 60vw, 37.5rem);
   background-color: rgba(246, 246, 246, 1);
-  gap: 16px;
-  padding: 14px 20px;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+  padding-left: clamp(0.5rem, 1.25vw, 1.25rem);
+  padding-right: clamp(0.5rem, 1.25vw, 1.25rem);
   text-align: center;
   @include mixin.flex-center(row);
 
@@ -132,9 +139,109 @@ main {
   visibility: visible;
 }
 
-@media screen and (max-width: 1280px) {
+/*--------------------->MEDIA QUERIES-----------------------------*/
+
+@include mixin.respond(zero, xl) {
   .settings {
     padding-left: clamp(8px, 1.5vw, 24px);
     padding-right: clamp(8px, 1.5vw, 24px);
+  }
+}
+
+@include mixin.respond(zero, md) {
+  main {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: auto;
+    gap: 2rem;
+  }
+
+  .left-column-settings {
+    height: auto;
+    gap: 1rem;
+  }
+
+  .right-column-settings {
+    align-items: center;
+    align-self: flex-start;
+    height: auto;
+    gap: 2rem;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .right-column-settings__img-wrapper {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .selected-settings-wrapper {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: clamp(0.25rem, 1.5vw, 0.75rem);
+    padding: clamp(0.25rem, 1vw, 0.5rem);
+    font-size: clamp(1rem, calc(0.75rem + 1.25vw), 1.25rem);
+  }
+}
+
+@include mixin.respond(zero, sm) {
+  .right-column-settings__img-wrapper {
+    display: none;
+  }
+
+  .selected-settings-wrapper {
+    justify-content: flex-start;
+
+    .seperator img {
+      width: 1.35em;
+      height: 2.8em;
+    }
+
+    &__game-theme {
+      width: 6em;
+    }
+
+    &__avatar {
+      width: 3.4em;
+    }
+
+    &__board-size {
+      width: 5em;
+    }
+  }
+
+  .button--small {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .selected-settings-wrapper {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 3.25rem;
+  }
+
+  .selected-settings-wrapper > .button--small {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+  }
+}
+
+@include mixin.respond(sm, md) {
+  .right-column-settings {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .right-column-settings__img-wrapper {
+    padding-left: clamp(8px, 1.5vw, 24px);
+    padding-right: clamp(8px, 1.5vw, 24px);
+    box-sizing: border-box;
   }
 }

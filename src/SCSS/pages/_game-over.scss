@@ -7,6 +7,7 @@
 body {
   @include mixin.flex-center;
 }
+
 .game-over {
   width: 100%;
   margin: 0;

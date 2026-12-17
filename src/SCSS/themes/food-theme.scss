@@ -37,7 +37,6 @@ header {
 #back-to-game-btn,
 #quit-game-btn {
   position: relative;
-  box-sizing: border-box;
   height: 45px;
   min-width: 180px;
   padding: 0 24px;
@@ -86,8 +85,11 @@ header {
   }
 }
 
-.game-over {
+.game-over-body {
   background-color: map.get(vars.$colors, exit_btn_food);
+}
+
+.game-over {
   gap: 104px;
 }
 
@@ -139,13 +141,15 @@ header {
     border-radius: 8px;
     width: 41px;
     height: 40px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
   }
 }
 
 .button--food {
   border-radius: 10px;
   background-color: rgba(255, 249, 242, 1);
-  box-sizing: border-box;
   position: relative;
   padding: 12px 20px;
 
@@ -182,6 +186,14 @@ header {
 
   &__border {
     position: absolute;
+    inset: -2px -4px;
+    pointer-events: none;
+
+    > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
   }
 }
 
@@ -190,16 +202,6 @@ header {
     font-family: "Klee One", sans-serif;
     color: rgba(164, 82, 18, 1);
     font-weight: 600;
-
-    > h1 {
-      font-size: 5rem;
-      margin: 0;
-    }
-
-    > h2 {
-      font-size: 2.5rem;
-      margin: 0;
-    }
   }
 
   &__header {
@@ -248,20 +250,6 @@ header {
   font-weight: 600;
   gap: 8px;
 
-  &__container {
-    > h1 {
-      font-size: 8rem;
-      margin: 0;
-      padding: 0;
-    }
-
-    > h2 {
-      font-size: 2.5rem;
-      margin: 0;
-      padding: 0;
-    }
-  }
-
   &__img {
     background-color: rgba(247, 230, 213, 1);
     box-shadow: 3px 3px 6px (rgba(0, 0, 0, 0.25));
@@ -269,6 +257,6 @@ header {
   }
 
   &__btn {
-    margin-top: 56px;
+    margin-top: clamp(1rem, 5.5vw, 3.5rem);
   }
 }

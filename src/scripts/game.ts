@@ -118,17 +118,29 @@ function generateCards(pairCount: number): void {
   if (!fieldRef) return;
   const images = cardsImg[score.currentTheme].slice(0, pairCount);
   const deck = [...images, ...images];
-  if (pairCount > 8) {
-    if (!fieldRef) return;
-    fieldRef.style.gap = "6px";
-  } else {
-    if (!main) return;
-    main.style.width = "644px";
-  }
+  if (!configureGameField(pairCount, fieldRef)) return;
   fieldRef.innerHTML = "";
   for (const img of deck) {
     fieldRef.innerHTML += displayCard(img, score.currentTheme);
   }
+}
+
+/**
+ * Configures the game field layout for the selected pair count.
+ *
+ * @param pairCount - Number of matching card pairs to display.
+ * @param field - Element containing the cards.
+ * @returns Whether the layout was configured successfully.
+ */
+function configureGameField(pairCount: number, field: HTMLElement): boolean {
+  field.classList.toggle("field--six-columns", pairCount > 8);
+  if (pairCount > 8) {
+    field.style.gap = "6px";
+    return true;
+  }
+  if (!main) return false;
+  main.style.width = "644px";
+  return true;
 }
 
 /**

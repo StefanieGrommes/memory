@@ -17,7 +17,7 @@ export function displayFoodScore(): string {
  */
 export function displayFoodHeader(): string {
   return `${displayFoodScore()}
-  <div class="current-player">Current player: <div class="current-player__img-wrapper"><img src="/assets/header-food-chess-pawn-white.svg" alt="Current player's marker"></div></div>
+  <div class="current-player"><span class="current-player__label">Current player:</span> <div class="current-player__img-wrapper"><img src="/assets/header-food-chess-pawn-white.svg" alt="Current player's marker"></div></div>
         <button type="button" class="button button--secondary button--food" id="exit-btn">
         <span class="button--food__border"><img src="/assets/food-exit-btn-border.svg" alt=""></span>
         <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -140,5 +140,8 @@ export function displayDrawLetter(theme: "code-vibes" | "food"): string {
  * @returns HTML markup for the confetti image.
  */
 export function displayConfetti(): string {
-  return `<img src="/assets/confetti.svg" alt="" id="confetti">`;
+  return `<picture>
+    <source media="(min-width: 90rem)" srcset="/assets/confetti-widescreen.svg">
+    <img src="/assets/confetti.svg" alt="confetti" id="confetti">
+  </picture>`;
 }

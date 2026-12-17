@@ -16,9 +16,47 @@ header {
 }
 
 .winner {
-  gap: 64px;
+  justify-content: start;
+  gap: clamp(1.5rem, 10vw, 4rem);
+
+  &__img img {
+    object-fit: fill;
+    width: 100%;
+  }
+
   &__text {
     text-align: center;
     gap: 8px;
+
+    > h2 {
+  text-align: center;
+  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+}
+
+> h1 {
+  text-align: center;
+  font-size: clamp(2.5rem, 14vw, 5rem);
+  margin: 0;
+  padding: 0;
+}
+
   }
 }
+
+/*--------------------->MEDIA QUERIES-----------------------------*/
+
+@include mixin.respond(zero, lg) {
+header {
+  display: none;
+}
+
+.winner {
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+  padding-top: clamp(2rem, 8vw, 7rem);
+}
+}
+
+

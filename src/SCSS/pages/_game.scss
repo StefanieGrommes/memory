@@ -1,77 +1,340 @@
-@use "../base/styles";
-@use "../base/typography";
-@use "../components/buttons";
-@use "../components/cards";
+@use "./game-base";
 @use "../abstract/variables.scss" as vars;
 @use "../abstract/mixins.scss" as mixin;
 @use "sass:map";
 
-body {
-  display: grid;
-  grid-template-rows: 40px 1fr;
-  grid-template-areas: "header" "main";
-  padding: 40px 110px;
-}
+/*--------------------->MEDIA QUERIES-----------------------------*/
 
-header {
-  grid-area: header;
-  width: 100%;
-  width: 1220px;
-  height: 102px;
-  box-sizing: border-box;
-  @include mixin.flex-center(row);
-  justify-content: space-between;
-}
+@include mixin.respond(zero, 2xl) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 100dvh;
+    padding: clamp(0.75rem, 2.78vw, 2.5rem)
+      clamp(0.75rem, calc(50vw - 38.125rem), 6.875rem);
+  }
 
-main {
-  grid-area: main;
-  width: 750px;
-  height: 750px;
-  margin-top: 54px;
-  justify-self: center;
-  justify-content: flex-start;
-}
-
-.exit-dialog[open] {
-  position: fixed;
-  inset: 0 0 auto auto;
-  z-index: 100;
-  width: 540px;
-  height: 270px;
-  margin: 24px;
-  border: none;
-  @include mixin.flex-center;
-  padding: 40px;
-  gap: 54px;
-
-  > span {
+  header {
     width: 100%;
-    text-align: center;
+    max-width: 76.25rem;
+    height: auto;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+    flex-wrap: wrap;
+  }
+
+  main {
+    width: 100%;
+    max-width: min(46.875rem, 100%);
+    height: auto;
+    margin-top: clamp(1rem, 4vw, 3.375rem);
+  }
+
+  .field {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
-.dialog-buttons {
-  @include mixin.flex-center(row);
-  gap: 24px;
-}
+@include mixin.respond(zero, md) {
+  body > header {
+    display: grid;
+    grid-template-columns: max-content max-content max-content;
+    grid-template-areas: "score player exit";
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(0.375rem, 1.5vw, 1rem);
+    padding: clamp(0.25rem, 2vw, 1rem);
+  }
 
-.score {
-  @include mixin.flex-center(row);
-  gap: 20px;
-  padding: 16px 20px;
+  header .score {
+    grid-area: score;
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(0.25rem, 1vw, 0.5rem);
+    padding: clamp(0.25rem, 1vw, 0.5rem);
+  }
 
-  &__player {
-    @include mixin.flex-center(row);
+  header .score .score__player {
+    width: auto;
+    min-width: 0;
+    flex: 0 1 auto;
+    gap: 0.25rem;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    white-space: nowrap;
+
+    > img {
+      width: 1.25rem;
+      height: auto;
+    }
+
+    > span {
+      margin-right: 0;
+      font-size: inherit;
+    }
+  }
+
+  header .score .score__player--blue,
+  header .score .score__player--orange {
+    width: auto;
+  }
+
+  header .current-player {
+    grid-area: player;
+    justify-self: center;
+    min-width: 0;
+    gap: clamp(0.25rem, 1vw, 0.5rem);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    white-space: normal;
+  }
+
+  header .current-player__label {
+    display: none;
+  }
+
+  header .current-player > img {
+    width: 1.5rem;
+    height: auto;
+  }
+
+  #exit-btn {
+    grid-area: exit;
+    justify-self: end;
+    gap: clamp(0.25rem, 1vw, 0.625rem);
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 3vw, 1.5rem);
+  }
+
+  #exit-btn > span {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  main {
+    max-width: 100%;
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 7.5rem));
+    justify-content: center;
+  }
+
+  .card {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+  }
+
+  .card__face > img,
+  .card__outer-border > img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card__outer-border {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .exit-dialog[open] {
+    width: min(33.75rem, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
+    height: auto;
+    max-height: calc(100dvh - 1.5rem);
+    margin: 0.75rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    gap: clamp(1rem, 3vw, 2rem);
+    overflow-y: auto;
+  }
+
+  .exit-dialog[open] > span {
+    font-size: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .dialog-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .dialog-buttons .button--secondary {
+    padding: clamp(0.5rem, 2vw, 0.875rem)
+      clamp(0.75rem, 3vw, 1.5rem);
+  }
+
+  .dialog-buttons .button--secondary > span {
+    font-size: clamp(1rem, 3vw, 1.25rem);
   }
 }
 
-.current-player {
-  @include mixin.flex-center(row);
-  color: white;
+@include mixin.respond(md, lg) {
+  body > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+    grid-template-areas: "score player exit";
+    align-items: center;
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+    padding: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  header .score {
+    grid-area: score;
+    width: auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+    padding: clamp(0.5rem, 1.2vw, 1rem);
+  }
+
+  header .score .score__player {
+    width: auto;
+    min-width: 0;
+    gap: 0.25rem;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+
+    > img {
+      width: clamp(1rem, 2.5vw, 1.5rem);
+      height: auto;
+    }
+
+    > span {
+      font-size: inherit;
+    }
+  }
+
+  header .score .score__player--blue,
+  header .score .score__player--orange {
+    width: auto;
+  }
+
+  header .current-player {
+    grid-area: player;
+    justify-self: center;
+    gap: clamp(0.25rem, 1vw, 0.5rem);
+    font-size: clamp(1rem, 2.5vw, 1.625rem);
+  }
+
+  header .current-player > img {
+    width: clamp(1.25rem, 3vw, 1.8125rem);
+    height: auto;
+  }
+
+  #exit-btn {
+    grid-area: exit;
+    gap: clamp(0.25rem, 1vw, 0.625rem);
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 3vw, 1.5rem);
+  }
+
+  #exit-btn > span {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+  }
 }
 
-.field {
-  @include mixin.flex-center(row);
-  flex-wrap: wrap;
-  gap: 16px;
+@include mixin.respond(zero, sm) {
+  body > header {
+    display: flex;
+    height: 102px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: clamp(0.125rem, 0.75vw, 0.375rem);
+  }
+
+  header .score {
+    flex: 0 1 auto;
+    width: fit-content;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+    padding: 0.125rem;
+  }
+
+  header .score .score__player {
+    flex: 0 1 auto;
+    gap: 0.125rem;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+
+    > img {
+      width: 1rem;
+    }
+  }
+
+  header .score .score__player > span:not([id]) {
+    display: none;
+  }
+
+  header .score #score-blue,
+  header .score #score-orange {
+    width: 1.5ch;
+  }
+
+  header .current-player {
+    flex: 0 0 auto;
+  }
+
+  #exit-btn {
+    flex: 0 0 auto;
+    gap: clamp(0.125rem, 0.75vw, 0.375rem);
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.375rem, 2.5vw, 1.5rem);
+  }
+}
+
+@include mixin.respond(xs, sm) {
+  header .score {
+    gap: clamp(0.25rem, 1vw, 0.5rem);
+    padding: clamp(0.375rem, 1.5vw, 0.75rem);
+  }
+
+  header .score .score__player {
+    gap: 0.25rem;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+
+    > img {
+      width: clamp(1.25rem, 3vw, 1.5rem);
+    }
+  }
+
+  header .score .score__player > span:not([id]) {
+    display: initial;
+  }
+
+  header .score #score-blue,
+  header .score #score-orange {
+    width: 2ch;
+  }
+}
+
+@include mixin.respond(md) {
+  .field--six-columns {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    justify-content: center;
+
+    .card {
+      width: 100%;
+      height: auto;
+    }
+
+    .card__face > img,
+    .card__outer-border > img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .card__outer-border {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+@include mixin.respond(2xl) {
+  header {
+    max-width: map.get(vars.$breakpoints, 2xl);
+    margin-inline: auto;
+  }
 }

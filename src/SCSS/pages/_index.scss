@@ -12,6 +12,8 @@ body {
 
 .welcome-wrapper {
   @include mixin.flex-center;
+  width: 100%;
+  padding-inline: 1rem;
 }
 
 .playtime-text {
@@ -20,23 +22,31 @@ body {
   line-height: 1;
 
   &__title {
-    font-size: 8.75rem;
+    font-size: clamp(2rem, calc(1rem + 8vw), 8.75rem);
     margin: 0;
   }
 
   &__slogan {
     font-family: "Almarai", sans-serif;
     font-weight: 400;
-    font-size: 3rem;
+    font-size: clamp(1.25rem, calc(1rem + 2vw), 3rem);
     margin: 0;
+  }
+}
+
+.welcome-wrapper .button {
+  max-width: 100%;
+
+  > span {
+    font-size: clamp(1rem, calc(0.75rem + 3vw), 2.5rem);
   }
 }
 
 .bg-image-wrapper {
   position: absolute;
   bottom: 0;
-  left: -5.5rem;
-  width: 25.875rem;
+  left: clamp(-5.5rem, -8vw, -1rem);
+  width: clamp(8rem, 42vw, 25.875rem);
   aspect-ratio: 414/363;
 
   > img {
@@ -44,5 +54,19 @@ body {
     object-fit: contain;
     width: 100%;
     height: 100%;
+  }
+}
+
+/*--------------------->MEDIA QUERIES-----------------------------*/
+
+@include mixin.respond(zero, xs) {
+  .welcome-wrapper {
+    padding-inline: 0.75rem;
+  }
+
+  .welcome-wrapper .button--primary {
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding: 1rem;
   }
 }

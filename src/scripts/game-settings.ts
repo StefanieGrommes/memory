@@ -3,10 +3,12 @@ const BULLET_SELECTED = "/assets/ul-bullet-selected.svg";
 const CODE_VIBES_IMG = "/assets/code-vibes-theme.svg";
 const FOOD_THEME_IMG = "/assets/food-theme.svg";
 const startBtn = document.querySelector(".button--small") as HTMLButtonElement;
+const MIN_WIDTH_FOR_36_CARDS = 768;
 let bluePoints: string = "0";
 let orangePoints: string = "0";
 
 window.addEventListener("load", init);
+window.addEventListener("resize", updateStartBtn);
 
 /**
  * Initializes settings interactions and resets persisted scores.
@@ -15,6 +17,7 @@ function init(): void {
   findSelectedTheme();
   setScore();
   redirectToGame(startBtn);
+  updateStartBtn();
 }
 
 /**
@@ -239,7 +242,14 @@ function allSectionsSelected(): boolean {
  */
 function updateStartBtn(): void {
   if (!startBtn) return;
-  startBtn.disabled = !allSectionsSelected();
+  const is36CardsUnsupported =
+    window.innerWidth < MIN_WIDTH_FOR_36_CARDS &&
+    document
+      .querySelector(
+        '.settings-component[data-key="board-size"] .is-selected span',
+      )
+      ?.textContent?.trim() === "36 cards";
+  startBtn.disabled = !allSectionsSelected() || is36CardsUnsupported;
 }
 
 /**

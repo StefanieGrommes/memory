@@ -84,6 +84,15 @@ export function displayFoodBackButtonBorder(): string {
 }
 
 /**
+ * Creates the final score heading markup.
+ *
+ * @returns HTML markup for the final score heading.
+ */
+export function displayFinalScoreHeading(): string {
+  return `<span role="heading" aria-level="2">Final score</span>`;
+}
+
+/**
  * Creates the code-vibes final score markup.
  *
  * @param bluePoints - Final score of the blue player.
@@ -94,7 +103,7 @@ export function displayCodeFinalScore(
   bluePoints: number,
   orangePoints: number,
 ): string {
-  return `<span role="heading" aria-level="2">Final score</span>
+  return `${displayFinalScoreHeading()}
   <div class="score" role="group" aria-label="Player scores">
     <div class="score__player score__player--blue" role="group" aria-label="Blue score">
       <img src="/assets/blue-player-frame.svg" alt="">

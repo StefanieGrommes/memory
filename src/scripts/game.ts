@@ -204,10 +204,15 @@ function checkMatches(): void {
  * @param first - First selected card.
  * @param second - Second selected card.
  */
-function handleMatch(first: HTMLButtonElement, second: HTMLButtonElement): void {
-  first.classList.add("is-matched");
-  second.classList.add("is-matched");
-  if (score.currentTheme === "food") revealFoodBorders(first, second);
+function handleMatch(
+  first: HTMLButtonElement,
+  second: HTMLButtonElement,
+): void {
+  setInterval(() => {
+    first.classList.add("is-matched");
+    second.classList.add("is-matched");
+    if (score.currentTheme === "food") revealFoodBorders(first, second);
+  }, 1000);
   matchedPairs++;
   score.calculatePoints();
   score.changeScoreCount();
@@ -267,14 +272,10 @@ function changePlayer(): void {
  * @param player - New active player.
  * @param food - Whether the food theme is active.
  */
-function updatePlayerIndicator(
-  player: "orange" | "blue",
-  food: boolean,
-): void {
+function updatePlayerIndicator(player: "orange" | "blue", food: boolean): void {
   if (food) {
-    const color = player === "orange"
-      ? "rgba(234, 105, 0, 1)"
-      : "rgba(9, 127, 197, 1)";
+    const color =
+      player === "orange" ? "rgba(234, 105, 0, 1)" : "rgba(9, 127, 197, 1)";
     currentPlayerImgWrapper!.style.backgroundColor = color;
   } else {
     currentPlayerImg!.src = `/assets/${player}-player-frame.svg`;
@@ -309,14 +310,8 @@ function showExitDialog(): void {
  */
 function addDialogButtonBorders(): void {
   if (score.currentTheme !== "food") return;
-  backBtn.insertAdjacentHTML(
-    "afterbegin",
-    displayDialogBackBorder(),
-  );
-  quitGameBtn.insertAdjacentHTML(
-    "afterbegin",
-    displayDialogExitBorder(),
-  );
+  backBtn.insertAdjacentHTML("afterbegin", displayDialogBackBorder());
+  quitGameBtn.insertAdjacentHTML("afterbegin", displayDialogExitBorder());
 }
 
 /**

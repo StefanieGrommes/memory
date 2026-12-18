@@ -238,7 +238,7 @@
 @include mixin.respond(zero, sm) {
   body > header {
     display: flex;
-    height: 6.375rem;
+    height: 6rem;
     justify-content: space-between;
     flex-wrap: nowrap;
     gap: clamp(0.125rem, 0.75vw, 0.375rem);

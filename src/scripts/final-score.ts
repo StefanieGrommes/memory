@@ -1,5 +1,9 @@
 import { currentTheme, bluePoints, orangePoints } from "./score";
-import { displayCodeFinalScore, displayFoodScore } from "./templates";
+import {
+  displayCodeFinalScore,
+  displayFinalScoreHeading,
+  displayFoodScore,
+} from "./templates";
 
 /**
  * Renders the final score using the template for the selected theme.
@@ -9,6 +13,6 @@ export function generateFinalScore(): void {
   if (!wrapper) return;
   wrapper.innerHTML =
     currentTheme === "food"
-      ? `<span role="heading" aria-level="2">Final score</span>${displayFoodScore()}`
+      ? `${displayFinalScoreHeading()}${displayFoodScore()}`
       : displayCodeFinalScore(bluePoints, orangePoints);
 }

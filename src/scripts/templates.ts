@@ -150,7 +150,7 @@ export function displayDrawLetter(theme: "code-vibes" | "food"): string {
  */
 export function displayConfetti(): string {
   return `<picture>
-    <source media="(min-width: 90rem)" srcset="../assets/confetti-widescreen.svg">
-    <img src="../assets/confetti.svg" alt="confetti" id="confetti">
+    <source media="(min-width: 1440px)" srcset="/assets/confetti-widescreen.svg">
+    <img src="/assets/confetti.svg" alt="confetti" id="confetti">
   </picture>`;
 }

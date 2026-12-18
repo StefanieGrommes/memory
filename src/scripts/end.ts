@@ -11,9 +11,25 @@ const winnerAvatarText = document.getElementById(
 ) as HTMLHeadingElement;
 const header = document.querySelector("header") as HTMLHeadElement;
 const main = document.querySelector("main") as HTMLElement;
+const widescreenConfetti = window.matchMedia("(min-width: 1440px)");
 
 if (sessionStorage.getItem("theme") !== "Foods theme") {
   header.innerHTML = displayConfetti();
+  setConfettiSource();
+}
+
+widescreenConfetti.addEventListener("change", setConfettiSource);
+
+/**
+ * Ensures the browser uses the matching confetti asset on wide screens.
+ */
+function setConfettiSource(): void {
+  const confetti = document.getElementById("confetti") as HTMLImageElement | null;
+  if (!confetti) return;
+
+  confetti.src = widescreenConfetti.matches
+    ? "/assets/confetti-widescreen.svg"
+    : "/assets/confetti.svg";
 }
 
 window.addEventListener("load", init);

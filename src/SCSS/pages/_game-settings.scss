@@ -28,8 +28,11 @@ main {
   justify-content: space-between;
   height: 100%;
   gap: 3.375rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 
-  ul {
+  > li > .settings-component > ul {
     @include mixin.flex-center;
     align-items: flex-start;
     width: 100%;
@@ -280,13 +283,27 @@ main {
 
 @media screen and (min-width: 48rem) {
   .settings {
-    display: grid;
-    grid-template-rows: auto 1fr;
+    --settings-main-height: 33.6875rem;
+    --settings-header-gap: clamp(0.75rem, 3vw, 3.875rem);
+    position: relative;
     min-height: 100dvh;
+    padding-top: 0;
+  }
+
+  .settings > header {
+    position: absolute;
+    left: 50%;
+    bottom: calc(50% + (var(--settings-main-height) / 2));
+    width: 100%;
+    margin-bottom: var(--settings-header-gap);
+    transform: translateX(-50%);
   }
 
   .settings > main {
-    align-self: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 }
 

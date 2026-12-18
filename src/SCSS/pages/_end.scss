@@ -15,6 +15,33 @@ header {
   justify-content: center;
 }
 
+header picture,
+#confetti {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@include mixin.respond(2xl) {
+  .winner__header {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    z-index: 10;
+    width: 100vw;
+    max-width: none;
+    overflow: hidden;
+    transform: translateX(-50%);
+  }
+
+  .winner__header picture,
+  .winner__header #confetti {
+    width: 105%;
+    max-width: none;
+    margin-left: -2.5%;
+  }
+}
+
 .winner {
   gap: clamp(1.5rem, 10vw, 4rem);
 
@@ -28,19 +55,18 @@ header {
     gap: 0.5rem;
 
     > h2 {
-  text-align: center;
-  font-size: clamp(1.5rem, 8vw, 2.5rem);
-  margin: 0;
-  padding: 0;
-}
+      text-align: center;
+      font-size: clamp(1.5rem, 8vw, 2.5rem);
+      margin: 0;
+      padding: 0;
+    }
 
-> h1 {
-  text-align: center;
-  font-size: clamp(2.5rem, 14vw, 5rem);
-  margin: 0;
-  padding: 0;
-}
-
+    > h1 {
+      text-align: center;
+      font-size: clamp(2.5rem, 14vw, 5rem);
+      margin: 0;
+      padding: 0;
+    }
   }
 }
 

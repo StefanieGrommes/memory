@@ -15,6 +15,7 @@ export default defineConfig({
         gameSettings: resolve(import.meta.dirname, "src/pages/game-settings.html"),
         gameOver: resolve(import.meta.dirname, "src/pages/game-over.html"),
         draw: resolve(import.meta.dirname, "src/pages/draw.html"),
+        winner: resolve(import.meta.dirname, "src/pages/winner.html"),
       },
     },
   },

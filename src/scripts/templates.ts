@@ -5,8 +5,8 @@
  */
 export function displayFoodScore(): string {
   return `<div class="score" role="group" aria-label="Score">
- <div class="score__player score__player--orange" role="group" aria-label="Orange score" aria-live="polite" aria-atomic="true"><img src="./assets/header-food-chess-pawn-orange.svg" alt=""> <span id="score-orange"></span></div>
- <div class="score__player score__player--blue" role="group" aria-label="Blue score" aria-live="polite" aria-atomic="true"><img src="./assets/header-food-chess-pawn-blue.svg" alt=""> <span id="score-blue"></span></div>
+ <div class="score__player score__player--orange" role="group" aria-label="Orange score" aria-live="polite" aria-atomic="true"><img src="../assets/header-food-chess-pawn-orange.svg" alt=""> <span id="score-orange"></span></div>
+ <div class="score__player score__player--blue" role="group" aria-label="Blue score" aria-live="polite" aria-atomic="true"><img src="../assets/header-food-chess-pawn-blue.svg" alt=""> <span id="score-blue"></span></div>
  </div>`;
 }
 
@@ -17,9 +17,9 @@ export function displayFoodScore(): string {
  */
 export function displayFoodHeader(): string {
   return `${displayFoodScore()}
-  <div class="current-player"><span class="current-player__label">Current player:</span> <div class="current-player__img-wrapper"><img src="./assets/header-food-chess-pawn-white.svg" alt="Current player's marker"></div></div>
+  <div class="current-player"><span class="current-player__label">Current player:</span> <div class="current-player__img-wrapper"><img src="../assets/header-food-chess-pawn-white.svg" alt="Current player's marker"></div></div>
         <button type="button" class="button button--secondary button--food" id="exit-btn">
-        <span class="button--food__border"><img src="./assets/food-exit-btn-border.svg" alt=""></span>
+        <span class="button--food__border"><img src="../assets/food-exit-btn-border.svg" alt=""></span>
         <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
 <mask id="mask0_42380_3843" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="22" height="22">
 <rect width="22" height="22" fill="#D9D9D9"/>
@@ -45,12 +45,12 @@ export function displayCard(
 ): string {
   const border =
     theme === "food"
-      ? `<span class="card__outer-border hidden"><img src="./assets/food-match-card-border.svg" alt=""></span>`
+      ? `<span class="card__outer-border hidden"><img src="../assets/food-match-card-border.svg" alt=""></span>`
       : "";
 
   return `<button type="button" class="card" aria-label="Memory card">${border}
     <span class="card__inner">
-      <span class="card__face"><img src="./assets/card-front-${theme}.svg" alt=""></span>
+      <span class="card__face"><img src="../assets/card-front-${theme}.svg" alt=""></span>
       <span class="card__face card__face--back"><img src="${img}" alt=""></span>
     </span>
   </button>`;
@@ -62,7 +62,7 @@ export function displayCard(
  * @returns HTML markup for the dialog back button border.
  */
 export function displayDialogBackBorder(): string {
-  return `<span class="dialog-btn__border"><img src="./assets/food-dialog-back-border.svg" alt=""></span>`;
+  return `<span class="dialog-btn__border"><img src="../assets/food-dialog-back-border.svg" alt=""></span>`;
 }
 
 /**
@@ -71,7 +71,7 @@ export function displayDialogBackBorder(): string {
  * @returns HTML markup for the dialog exit button border.
  */
 export function displayDialogExitBorder(): string {
-  return `<span class="dialog-btn__border"><img src="./assets/food-exit-btn-border.svg" alt=""></span>`;
+  return `<span class="dialog-btn__border"><img src="../assets/food-exit-btn-border.svg" alt=""></span>`;
 }
 
 /**
@@ -80,7 +80,7 @@ export function displayDialogExitBorder(): string {
  * @returns HTML markup for the back button border.
  */
 export function displayFoodBackButtonBorder(): string {
-  return `<img src="./assets/food-dialog-back-border.svg" alt="">`;
+  return `<img src="../assets/food-dialog-back-border.svg" alt="">`;
 }
 
 /**
@@ -106,11 +106,11 @@ export function displayCodeFinalScore(
   return `${displayFinalScoreHeading()}
   <div class="score" role="group" aria-label="Player scores">
     <div class="score__player score__player--blue" role="group" aria-label="Blue score">
-      <img src="./assets/blue-player-frame.svg" alt="">
+      <img src="../assets/blue-player-frame.svg" alt="">
       <span>Blue</span><span>${bluePoints}</span>
     </div>
     <div class="score__player score__player--orange" role="group" aria-label="Orange score">
-      <img src="./assets/orange-player-frame.svg" alt="">
+      <img src="../assets/orange-player-frame.svg" alt="">
       <span>Orange</span><span>${orangePoints}</span>
     </div>
   </div>`;
@@ -127,8 +127,8 @@ export function displayGameOverLetter(
 ): string {
   return theme === "food"
     ? `<h1 aria-hidden="true">GAME OVER</h1>`
-    : `<img src="./assets/game-over-letter-green.svg" alt="" class="game-over-letter--green">
-    <img src="./assets/game-over-letter-white.svg" alt="" class="game-over-letter--white">`;
+    : `<img src="../assets/game-over-letter-green.svg" alt="" class="game-over-letter--green">
+    <img src="../assets/game-over-letter-white.svg" alt="" class="game-over-letter--white">`;
 }
 
 /**
@@ -139,7 +139,7 @@ export function displayGameOverLetter(
  */
 export function displayDrawLetter(theme: "code-vibes" | "food"): string {
   return theme === "code-vibes"
-    ? `<img src="./assets/draw-letter-green.svg" alt="draw">`
+    ? `<img src="../assets/draw-letter-green.svg" alt="draw">`
     : `<h1>DRAW</h1>`;
 }
 
@@ -150,7 +150,7 @@ export function displayDrawLetter(theme: "code-vibes" | "food"): string {
  */
 export function displayConfetti(): string {
   return `<picture>
-    <source media="(min-width: 90rem)" srcset="./assets/confetti-widescreen.svg">
-    <img src="./assets/confetti.svg" alt="confetti" id="confetti">
+    <source media="(min-width: 90rem)" srcset="../assets/confetti-widescreen.svg">
+    <img src="../assets/confetti.svg" alt="confetti" id="confetti">
   </picture>`;
 }

@@ -278,6 +278,18 @@ main {
   }
 }
 
+@media screen and (min-width: 48rem) {
+  .settings {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+  }
+
+  .settings > main {
+    align-self: center;
+  }
+}
+
 @include mixin.respond(md, lg) {
   .right-column-settings__img-wrapper {
     max-width: 23rem;

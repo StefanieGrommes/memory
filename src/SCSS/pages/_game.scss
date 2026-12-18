@@ -334,6 +334,13 @@
   }
 }
 
+@media screen and (min-width: 48rem) {
+  main {
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
 @include mixin.respond(2xl) {
   header {
     max-width: map.get(vars.$breakpoints, 2xl);

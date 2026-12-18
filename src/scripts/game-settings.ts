@@ -1,7 +1,7 @@
-const BULLET = "/assets/ul-bullet-default.svg";
-const BULLET_SELECTED = "/assets/ul-bullet-selected.svg";
-const CODE_VIBES_IMG = "/assets/code-vibes-theme.svg";
-const FOOD_THEME_IMG = "/assets/food-theme.svg";
+const BULLET = "./assets/ul-bullet-default.svg";
+const BULLET_SELECTED = "./assets/ul-bullet-selected.svg";
+const CODE_VIBES_IMG = "./assets/code-vibes-theme.svg";
+const FOOD_THEME_IMG = "./assets/food-theme.svg";
 const startBtn = document.querySelector(".button--small") as HTMLButtonElement;
 const MIN_WIDTH_FOR_36_CARDS = 768;
 let bluePoints: string = "0";

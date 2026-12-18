@@ -50,8 +50,8 @@ function showWinner(): void {
  */
 function showBlueWinner(food: boolean): void {
   winnerImg.src = food
-    ? "/assets/food-chess-pawn-blue.svg"
-    : "/assets/code-chess-pawn-blue.svg";
+    ? "./assets/food-chess-pawn-blue.svg"
+    : "./assets/code-chess-pawn-blue.svg";
   winnerAvatarText.textContent = food ? "Blue Player" : "BLUE PLAYER";
   winnerAvatarText.style.color = food
     ? "rgba(164, 82, 18, 1)"
@@ -65,8 +65,8 @@ function showBlueWinner(food: boolean): void {
  */
 function showOrangeWinner(food: boolean): void {
   winnerImg.src = food
-    ? "/assets/food-chess-pawn-orange.svg"
-    : "/assets/code-chess-pawn-orange.svg";
+    ? "./assets/food-chess-pawn-orange.svg"
+    : "./assets/code-chess-pawn-orange.svg";
   winnerAvatarText.textContent = food ? "Orange Player" : "ORANGE PLAYER";
   winnerAvatarText.style.color = food
     ? "rgba(164, 82, 18, 1)"

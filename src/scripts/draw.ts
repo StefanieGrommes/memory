@@ -29,9 +29,9 @@ function renderImages(): void {
   if (!drawContainer) return;
   if (!homeBtnText) return;
   if (currentTheme === "code-vibes") {
-    scale.src = "/assets/code-scale-icon.svg";
+    scale.src = "./assets/code-scale-icon.svg";
   } else {
-    scale.src = "/assets/food-scale-icon.svg";
+    scale.src = "./assets/food-scale-icon.svg";
   }
   drawContainer.innerHTML += displayDrawLetter(currentTheme);
 }
